@@ -1,9 +1,10 @@
-const CACHE_NAME = "abh-dpr-pwa-v1";
+const CACHE_NAME = "abh-dpr-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", function(event) {
@@ -28,12 +29,10 @@ self.addEventListener("activate", function(event) {
 });
 
 self.addEventListener("fetch", function(event) {
-  // Always send Google Apps Script API calls directly to the network
   if (event.request.url.indexOf("script.google.com") > -1 || event.request.method !== "GET") {
     return;
   }
 
-  // Network-first for app files so updates load automatically, with offline fallback
   event.respondWith(
     fetch(event.request)
       .then(function(networkResponse) {
