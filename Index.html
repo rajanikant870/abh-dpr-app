@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#146c43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ABH DPR">
+  <title>Central Bank of India - Siwan Region ABH DPR</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <style>
+    :root {
+      --cbi-green: #146c43;
+      --cbi-light: #f4f7f5;
+      --btn-green: #10c45c;
+      --cbi-red: #d00236;
+      --cbi-blue: #0d6efd;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: #e9ecef; margin: 0; padding: 12px; color: #212529; }
+    .container { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .container.wide { max-width: 1400px; }
+    
+    .app-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pwa-install-btn {
+      display: none;
+      background: #0d6efd;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .conn-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #e8f5e9;
+      color: #146c43;
+      border: 1px solid #c3e6cb;
+    }
+    .conn-pill.offline {
+      background: #ffe3e3;
+      color: #c92a2a;
+      border-color: #f5c2c7;
+    }
+
+    .nav-tabs { display: flex; gap: 5px; margin-bottom: 16px; background: #f1f3f5; padding: 5px; border-radius: 10px; flex-wrap: wrap; }
+    .nav-tab { flex: 1; min-width: 95px; text-align: center; padding: 9px 4px; font-size: 11.5px; font-weight: 600; border-radius: 8px; cursor: pointer; color: #495057; border: none; background: transparent; }
+    .nav-tab.active { background: var(--cbi-green); color: #fff; }
+
+    h1 { text-align: center; color: var(--cbi-green); font-size: 21px; margin: 4px 0; }
+    .subtitle { text-align: center; color: #6c757d; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; color: #2b2b2b; }
+    input, select { width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; margin-bottom: 2px; }
+    input:focus, select:focus { outline: none; border-color: var(--cbi-green); }
+
+    select.locked-branch {
+      background: #e9ecef;
+      color: var(--cbi-green);
+      font-weight: 700;
+      cursor: not-allowed;
+      border-color: #adb5bd;
+    }
+
+    .staff-login-card {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-top: 4px solid var(--cbi-green);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 10px 0;
+    }
+    .staff-session-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #146c43;
+    }
+    .session-timer-pill {
+      background: #146c43;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .session-timer-pill.warning {
+      background: #dc3545;
+      animation: pulse-warn 1s infinite;
+    }
+    @keyframes pulse-warn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .btn-logout-sm {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .word-preview { font-size: 11.5px; font-weight: 600; color: #0d6efd; margin-bottom: 10px; min-height: 16px; line-height: 1.2; }
+
+    .section-card { background: var(--cbi-light); border-left: 4px solid var(--cbi-green); border-radius: 10px; padding: 12px 12px 4px 12px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .banner-existing { display: none; background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
+
+    .btn-submit { width: 100%; background: var(--btn-green); color: #fff; font-weight: 700; font-size: 15px; padding: 13px; border: none; border-radius: 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.4px; }
+    .btn-submit:disabled { background: #adb5bd; cursor: not-allowed; }
+
+    #confirmationBox { display: none; margin-top: 15px; background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 10px; padding: 15px; }
+    pre { background: #fff; padding: 12px; border-radius: 8px; border: 1px solid #dee2e6; white-space: pre-wrap; font-size: 13px; line-height: 1.45; margin: 10px 0; }
+    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-action { padding: 8px 12px; border: none; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn-copy { background: #0d6efd; color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-reset { background: #6c757d; color: #fff; width: 100%; margin-top: 8px; }
+
+    .pin-lock-box { max-width: 360px; margin: 20px auto; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px; padding: 20px; text-align: center; }
+    .pin-input { text-align: center; font-size: 22px; letter-spacing: 8px; font-weight: 700; padding: 10px; }
+    .pin-error { color: #dc3545; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; display: none; }
+
+    #summaryView, #individualView, #coordinatorView, #statusView { display: none; }
+    #summaryContent, #statusContent { display: none; }
+    
+    .kpi-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .kpi-card { flex: 1; min-width: 130px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px; text-align: center; }
+    .kpi-card .num { font-size: 19px; font-weight: 800; color: var(--cbi-green); }
+    .kpi-card.pending .num { color: #dc3545; }
+    .kpi-card.success .num { color: #198754; }
+    .kpi-card.blue .num { color: #0d6efd; }
+
+    /* Performance Cards */
+    .perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 20px 0; }
+    .perf-card { background: #ffffff; border: 1px solid #dee2e6; border-top: 3.5px solid var(--cbi-green); border-radius: 10px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
+    .perf-card .title { font-size: 11.5px; font-weight: 700; color: #495057; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .perf-card .main-val { font-size: 20px; font-weight: 800; color: var(--cbi-green); margin-bottom: 8px; }
+    .perf-card .sub-items { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 8px; border-top: 1px dashed #e9ecef; font-size: 11px; color: #495057; }
+    .perf-pill { background: #f1f3f5; padding: 2.5px 6.5px; border-radius: 5px; font-weight: 500; }
+    .perf-pill b { color: #146c43; }
+    
+    /* Table controls & styling */
+    .toolbar-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 8px 12px; margin-top: 14px; }
+    .table-wrap { overflow-x: auto; margin-top: 8px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid #dee2e6; padding: 6px 8px; text-align: right; }
+    th { background: var(--cbi-green); color: #fff; text-align: center; position: sticky; top: 0; cursor: pointer; user-select: none; }
+    th:hover { background: #0f5132; }
+    td:first-child, th:first-child { text-align: left; font-weight: 600; position: sticky; left: 0; background: #fff; }
+    th:first-child { background: var(--cbi-green); }
+    
+    tr.pending-row td { background: #fff9db; color: #c92a2a; font-weight: 600; }
+    tr.missing-row td { background: #fff5f5; }
+    tr.total-row td { background: #d3f9d8; font-weight: 800; font-size: 13px; }
+
+    .red-zero { color: #dc3545; font-weight: 800; font-size: 13px; }
+    .badge-missing { background: #dc3545; color: #fff; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; display: inline-block; }
+
+    /* Reporting Status Matrix Specific Styling */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-matrix-table th, .status-matrix-table td {
+      text-align: center;
+      padding: 5px 6px;
+      white-space: nowrap;
+    }
+    .status-matrix-table th:first-child, .status-matrix-table td:first-child {
+      text-align: center;
+      width: 36px;
+      position: static;
+    }
+    .status-matrix-table th:nth-child(2), .status-matrix-table td:nth-child(2) {
+      text-align: left;
+      font-weight: 700;
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 1;
+    }
+    .status-matrix-table th:nth-child(2) {
+      background: var(--cbi-green);
+      color: #fff;
+      z-index: 2;
+    }
+    .status-matrix-table tr.total-row td:nth-child(2) {
+      background: #d3f9d8;
+    }
+    .status-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+    }
+    #statusPrintHeader {
+      display: none;
+    }
+
+    /* Rotating CBI Emblem Spinner */
+    .cbi-spinner-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 10px; }
+    .cbi-rotating-emblem { width: 76px; height: 76px; animation: cbi-clockwise-spin 1.8s linear infinite; transform-origin: center center; }
+    @keyframes cbi-clockwise-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Target Progress Bars */
+    .target-card { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+    .target-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .progress-track { background: #e9ecef; height: 9px; border-radius: 6px; overflow: hidden; }
+    .progress-fill { background: var(--cbi-green); height: 100%; width: 0%; transition: width 0.4s ease; }
+
+    /* Interactive Trend Styles */
+    .trend-filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .trend-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #ced4da;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #495057;
+      transition: all 0.2s ease;
+    }
+    .trend-btn:hover { background: #e9ecef; }
+    .trend-btn.active {
+      background: var(--cbi-green);
+      color: #fff;
+      border-color: var(--cbi-green);
+      box-shadow: 0 2px 4px rgba(20, 108, 67, 0.25);
+    }
+
+    .trend-chart-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      padding: 14px 10px 10px 10px;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .trend-card-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 140px;
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 8px 4px 6px 4px;
+    }
+    .trend-val-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cbi-green);
+      margin-bottom: 6px;
+      text-align: center;
+      word-break: break-word;
+      line-height: 1.15;
+    }
+    .trend-val-badge.missing { color: #dc3545; font-size: 11px; }
+    .trend-bar-wrapper { width: 100%; height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+    .trend-bar-fill { width: 32px; background: var(--cbi-green); border-radius: 4px 4px 0 0; min-height: 4px; transition: height 0.3s ease; }
+    .trend-bar-fill.missing { background: #ffe3e3; border-top: 2px dashed #dc3545; height: 6px !important; }
+    .trend-date-label { font-size: 11px; font-weight: 700; color: #495057; margin-top: 6px; }
+
+    /* Leaderboards & Zero Alert */
+    .widget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .widget-box { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 12px; }
+    .widget-title { font-size: 13px; font-weight: 700; color: var(--cbi-green); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .rank-item { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #f1f3f5; }
+    .zero-pill { display: inline-block; background: #ffe3e3; color: #c92a2a; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 2px; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm 10mm;
+      }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print, nav, header, .nav-tabs {
+        display: none !important;
+      }
+      .container, .container.wide {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+        max-height: none !important;
+        margin: 0 !important;
+      }
+      th, td, tr, .kpi-card, .widget-box, .zero-pill, .banner-existing {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .zero-pill {
+        border: 1px solid #f5c2c7 !important;
+        font-size: 10px !important;
+        padding: 2px 5px !important;
+      }
+      .kpi-bar, .widget-grid, .widget-box, tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      table {
+        width: 100% !important;
+        table-layout: auto !important;
+        font-size: 10px !important;
+        page-break-inside: auto;
+      }
+      th, td {
+        padding: 4px 4px !important;
+        word-break: break-word !important;
+        position: static !important;
+      }
+
+      body.printing-status-matrix h1,
+      body.printing-status-matrix #mainSubtitle {
+        display: none !important;
+      }
+      body.printing-status-matrix #statusPrintHeader {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 6px;
+        border-bottom: 1.5px solid #146c43;
+        padding-bottom: 4px;
+      }
+      body.printing-status-matrix .status-matrix-table {
+        font-size: 8.5px !important;
+        line-height: 1.15 !important;
+      }
+      body.printing-status-matrix .status-matrix-table th,
+      body.printing-status-matrix .status-matrix-table td {
+        padding: 1.8px 3px !important;
+      }
+      body.printing-status-matrix .status-icon-wrap svg {
+        width: 11px !important;
+        height: 11px !important;
+      }
+    }
+  </style>
+  <style id="dynamicPrintStyle"></style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+  <!-- App Top Status & Install Bar -->
+  <div class="app-topbar no-print">
+    <span id="connStatusPill" class="conn-pill">🟢 Online</span>
+    <button type="button" id="btnInstallPwa" class="pwa-install-btn" onclick="triggerPwaInstall()">📲 Install App</button>
+  </div>
+
+  <div class="nav-tabs no-print">
+    <button class="nav-tab active" id="tabForm" onclick="switchView('form')">📝 Branch Input Form</button>
+    <button class="nav-tab" id="tabIndividual" onclick="switchView('individual')">📊 Individual Report</button>
+    <button class="nav-tab" id="tabCoordinator" onclick="switchView('coordinator')">👥 Coordinator Report</button>
+    <button class="nav-tab" id="tabStatus" onclick="switchView('status')">📅 Reporting Status</button>
+    <button class="nav-tab" id="tabSummary" onclick="switchView('summary')">🔒 Executive Summary</button>
+  </div>
+
+  <h1>Central Bank of India</h1>
+  <div class="subtitle" id="mainSubtitle">Siwan Region - Daily Progress by Assistant Branch Heads</div>
+
+  <!-- VIEW 1: ASSISTANT BRANCH HEAD INPUT FORM -->
+  <div id="formView">
+    <div id="staffLoginBox" class="staff-login-card">
+      <div style="text-align:center; margin-bottom:14px;">
+        <div style="font-size:30px; margin-bottom:4px;">🪪</div>
+        <h3 style="margin:0 0 4px 0; color:var(--cbi-green); font-size:17px;">Staff Login for DPR Entry</h3>
+        <p style="font-size:12px; color:#6c757d; margin:0;">Enter your Employee ID &amp; Password to unlock your Branch DPR (Valid for 300 sec)</p>
+      </div>
+
+      <form id="staffLoginForm" onsubmit="handleStaffLogin(event)">
+        <label>Employee ID *</label>
+        <input type="text" id="loginEmpId" placeholder="Enter your Employee ID" style="text-transform:uppercase; margin-bottom:12px;" required>
+
+        <label>Password (Employee ID + DOB in ddmmyyyy) *</label>
+        <div style="display:flex; gap:6px; margin-bottom:4px;">
+          <input type="password" id="loginPassword" placeholder="e.g. EMP100115081990" style="margin-bottom:0;" required>
+          <button type="button" onclick="toggleStaffPwd()" style="padding:0 12px; border:1px solid #ced4da; border-radius:8px; background:#fff; cursor:pointer; font-size:13px;" title="Show/Hide Password">👁️</button>
+        </div>
+        <div style="font-size:11px; color:#6c757d; margin-bottom:14px;">
+          Format: <b>EmployeeID + Date of Birth (ddmmyyyy)</b> &mdash; e.g., <code>EMP100115081990</code>
+        </div>
+
+        <div id="staffLoginError" class="pin-error" style="text-align:left;"></div>
+
+        <button type="submit" class="btn-submit" id="staffLoginBtn">VERIFY &amp; UNLOCK FORM</button>
+      </form>
+    </div>
+
+    <div id="formSectionWrapper" style="display:none;">
+      <div class="staff-session-bar">
+        <div>
+          ✅ <b>Logged in:</b> <span id="loggedStaffLabel">-</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span id="sessionCountdownBadge" class="session-timer-pill" title="Remaining login session time">⏱️ 05:00</span>
+          <button type="button" class="btn-logout-sm" onclick="logoutStaff(false)">Logout</button>
+        </div>
+      </div>
+
+      <div id="existingBanner" class="banner-existing"></div>
+
+      <form id="dprForm" onsubmit="handleFormSubmit(event)">
+        <label>Date *</label>
+        <input type="date" id="reportDateInput" min="2026-11-23" onchange="checkForExistingReport()" style="margin-bottom:12px;" required>
+
+        <label>Branch Name <span id="branchLockIndicator">🔒 (Auto-Locked to Employee ID)</span> *</label>
+        <select id="branchName" class="locked-branch" onchange="onBranchChange(); checkForExistingReport();" style="margin-bottom:6px;" required disabled>
+          <option value="">-- Select your Branch --</option>
+        </select>
+        
+        <div id="formCoordinatorBadge" style="font-size:12px; font-weight:600; color:var(--cbi-green); background:#e8f5e9; padding:6px 10px; border-radius:6px; margin-bottom:14px; display:none;">
+          👤 Regional Coordinator: <span id="formCoordinatorName" style="font-weight:700;"></span>
+        </div>
+
+        <div class="section-card">
+          <label>1. No of Saving A/c Opened Total (Number)</label>
+          <input type="number" id="f1" value="0" min="0" oninput="updateWords('f1', 'w1')" required>
+          <div id="w1" class="word-preview">Zero</div>
+
+          <div class="grid-2">
+            <div>
+              <label>2. Cent Queen (Number)</label>
+              <input type="number" id="f2" value="0" min="0" oninput="updateWords('f2', 'w2')" required>
+              <div id="w2" class="word-preview">Zero</div>
+            </div>
+            <div>
+              <label>3. Through Tab (Number)</label>
+              <input type="number" id="f3" value="0" min="0" oninput="updateWords('f3', 'w3')" required>
+              <div id="w3" class="word-preview">Zero</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <label>4. No of CD A/c Opened Total (Number)</label>
+          <input type="number" id="f4" value="0" min="0" oninput="updateWords('f4', 'w4')" required>
+          <div id="w4" class="word-preview">Zero</div>
+
+          <label>5. Out of which Cent Vyavsay (Number)</label>
+          <input type="number" id="f5" value="0" min="0" oninput="updateWords('f5', 'w5')" required>
+          <div id="w5" class="word-preview">Zero</div>
+        </div>
+
+        <div class="section-card">
+          <div class="grid-2">
+            <div>
+              <label>6. No of PMJJBY Registered (Number)</label>
+              <input type="number" id="f6" value="0" min="0" oninput="updateWords('f6', 'w6')" required>
+              <div id="w6" class="word-preview">Zero</div>
+            </div>
+            <div>
+              <label>7. No of PMSBY Registered (Number)</label>
+              <input type="number" id="f7" value="0" min="0" oninput="updateWords('f7', 'w7')" required>
+              <div id="w7" class="word-preview">Zero</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="grid-2">
+            <div>
+              <label>8. No of PPF A/c opened (Number)</label>
+              <input type="number" id="f8" value="0" min="0" oninput="updateWords('f8', 'w8')" required>
+              <div id="w8" class="word-preview">Zero</div>
+            </div>
+            <div>
+              <label>9. No of Sukanya A/c opened (Number)</label>
+              <input type="number" id="f9" value="0" min="0" oninput="updateWords('f9', 'w9')" required>
+              <div id="w9" class="word-preview">Zero</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <label>10. Number of Cent eeZ Registered (Number)</label>
+          <input type="number" id="f10" value="0" min="0" oninput="updateWords('f10', 'w10')" required>
+          <div id="w10" class="word-preview">Zero</div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">SUBMIT REPORT</button>
+      </form>
+
+      <div id="confirmationBox">
+        <div style="font-weight:700; color:#146c43; margin-bottom:6px;">✅ Report Recorded! Copy &amp; paste below text in the WhatsApp Group:</div>
+        <pre id="whatsappText"></pre>
+        <div class="action-btns">
+          <button class="btn-action btn-copy" onclick="copyConfirmation()">📋 Copy Text</button>
+          <a id="waShareLink" target="_blank" class="btn-action btn-wa">💬 Share to WhatsApp</a>
+        </div>
+        <button class="btn-action btn-reset" onclick="resetForm()">Submit Another Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: INDIVIDUAL BRANCH REPORT -->
+  <div id="individualView">
+    <div class="no-print" style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:10px; padding:15px; margin-bottom:15px;">
+      <h3 style="margin:0 0 10px 0; color:var(--cbi-green); font-size:15px;">Select Branch &amp; Date Range (Reporting started on 23/11/2026)</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; align-items:end;">
+        <div>
+          <label>Branch Name *</label>
+          <select id="indBranchSelect" onchange="onIndBranchChange()" style="margin-bottom:0;" required>
+            <option value="">-- Select your Branch --</option>
+          </select>
+          <div id="indCoordinatorBadge" style="font-size:13px; font-weight:600; color:var(--cbi-green); background:#e8f5e9; padding:5px 8px; border-radius:6px; margin-top:6px; display:none;">
+            👤 Regional Coordinator: <span id="indCoordinatorName" style="font-weight:700;"></span>
+          </div>
+        </div>
+        <div>
+          <label>From Date *</label>
+          <input type="date" id="indFromDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+        </div>
+        <div>
+          <label>To Date (Max: Today) *</label>
+          <input type="date" id="indToDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-submit" style="padding:10px 14px; font-size:13px; height:42px;" onclick="fetchIndividualReport()">View Report</button>
+          <button type="button" class="btn-action" style="background:#198754; color:#fff; display:none; height:42px;" id="btnExportIndCSV" onclick="exportIndividualCSV()">📥 CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="indLoading" style="display:none;">
+      <div class="cbi-spinner-box">
+        <svg class="cbi-rotating-emblem" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="cbiArm">
+              <path d="M 95,20 L 122,20 L 122,54 L 146,54 L 146,80 L 125,80 L 80,35 L 95,20 Z" fill="#d00236" />
+              <path d="M 95,20 L 32,83 L 56,107 L 85,78 L 122,78 L 122,20 Z" fill="#d00236" />
+              <path d="M 46,90 L 80,56 L 122,56" stroke="#ffffff" stroke-width="5" fill="none" stroke-linejoin="miter" stroke-miterlimit="4" />
+              <path d="M 58,102 L 86,74 L 122,74" stroke="#ffffff" stroke-width="5" fill="none" stroke-linejoin="miter" stroke-miterlimit="4" />
+            </g>
+          </defs>
+          <use href="#cbiArm" />
+          <use href="#cbiArm" transform="rotate(90 100 100)" />
+          <use href="#cbiArm" transform="rotate(180 100 100)" />
+          <use href="#cbiArm" transform="rotate(270 100 100)" />
+          <polygon points="100,74 126,100 100,126 74,100" fill="#ffffff" />
+        </svg>
+        <div style="margin-top:14px; font-size:13px; font-weight:700; color:var(--cbi-green); letter-spacing:0.3px;">
+          Processing Branch Performance...
+        </div>
+      </div>
+    </div>
+
+    <div id="indResults" style="display:none;">
+      <h3 style="margin:6px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">1. Reporting Compliance Status</h3>
+      <div class="kpi-bar" id="indKpiBar"></div>
+
+      <h3 style="margin:16px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">2. Monthly Target vs. Actual Range Achievement</h3>
+      <div id="indTargetContainer" style="margin-bottom:16px;"></div>
+
+      <h3 style="margin:16px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">3. Range Consolidated Performance (All 10 Items)</h3>
+      <div class="perf-grid" id="indConsolidatedCards"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin:18px 0 8px 0;">
+        <h3 id="trendSectionTitle" style="margin:0; font-size:14.5px; color:var(--cbi-green);">4. Recent Activity Trend (Last 7 Working Days)</h3>
+        <span id="trendTotalBadge" style="font-size:12.5px; font-weight:700; color:var(--cbi-green); background:#d3f9d8; padding:3px 8px; border-radius:6px;"></span>
+      </div>
+
+      <div class="trend-filter-bar no-print" id="trendFilterBar">
+        <button type="button" class="trend-btn active" onclick="switchTrendMetric(this, 0, 'Saving A/c Opened (Total)')">Saving A/c</button>
+        <button type="button" class="trend-btn" onclick="switchTrendMetric(this, 3, 'CD A/c Opened (Total)')">CD A/c</button>
+        <button type="button" class="trend-btn" onclick="switchTrendMetric(this, 5, 'PMJJBY Registered')">PMJJBY</button>
+        <button type="button" class="trend-btn" onclick="switchTrendMetric(this, 6, 'PMSBY Registered')">PMSBY</button>
+        <button type="button" class="trend-btn" onclick="switchTrendMetric(this, 7, 'PPF A/c Opened')">PPF A/c</button>
+        <button type="button" class="trend-btn" onclick="switchTrendMetric(this, 8, 'Sukanya A/c Opened')">Sukanya A/c</button>
+        <button type="button" class="trend-btn" onclick="switchTrendMetric(this, 9, 'Cent eeZ Registered')">Cent eeZ</button>
+      </div>
+
+      <div class="trend-chart-box" id="indTrendBox"></div>
+
+      <h3 id="indTableHeading" style="margin:18px 0 6px 0; font-size:14.5px; color:var(--cbi-green);"></h3>
+      <div class="table-wrap">
+        <table id="indTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: COORDINATOR-WISE REPORT -->
+  <div id="coordinatorView">
+    <div class="no-print" style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:10px; padding:15px; margin-bottom:15px;">
+      <h3 style="margin:0 0 10px 0; color:var(--cbi-green); font-size:15px;">Select RO Coordinator &amp; Date Range (Reporting started on 23/11/2026)</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px; align-items:end;">
+        <div>
+          <label>RO Coordinator *</label>
+          <select id="coordSelect" onchange="onCoordSelectChange()" style="margin-bottom:0;" required>
+            <option value="">-- Select Coordinator --</option>
+          </select>
+        </div>
+        <div>
+          <label>From Date *</label>
+          <input type="date" id="coordFromDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+        </div>
+        <div>
+          <label>To Date (Max: Today) *</label>
+          <input type="date" id="coordToDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-submit" style="padding:10px 14px; font-size:13px; height:42px;" onclick="fetchCoordinatorReport()">View Report</button>
+          <button type="button" class="btn-action" style="background:#198754; color:#fff; display:none; height:42px;" id="btnExportCoordCSV" onclick="exportCoordinatorCSV()">📥 CSV</button>
+        </div>
+      </div>
+
+      <div id="coordBranchesBadge" style="font-size:12.5px; font-weight:600; color:var(--cbi-green); background:#e8f5e9; border:1px solid #c3e6cb; padding:7px 10px; border-radius:6px; margin-top:10px; display:none;">
+        🏦 Assigned Branches (<span id="coordBranchCount">0</span>): <span id="coordBranchesList" style="font-weight:700;"></span>
+      </div>
+    </div>
+
+    <div id="coordLoading" style="display:none;">
+      <div class="cbi-spinner-box">
+        <svg class="cbi-rotating-emblem" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <use href="#cbiArm" />
+          <use href="#cbiArm" transform="rotate(90 100 100)" />
+          <use href="#cbiArm" transform="rotate(180 100 100)" />
+          <use href="#cbiArm" transform="rotate(270 100 100)" />
+          <polygon points="100,74 126,100 100,126 74,100" fill="#ffffff" />
+        </svg>
+        <div style="margin-top:14px; font-size:13px; font-weight:700; color:var(--cbi-green); letter-spacing:0.3px;">
+          Processing Coordinator Cluster Performance...
+        </div>
+      </div>
+    </div>
+
+    <div id="coordResults" style="display:none;">
+      <h3 style="margin:6px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">1. Coordinator Cluster Compliance Status</h3>
+      <div class="kpi-bar" id="coordKpiBar"></div>
+
+      <h3 id="coordBreakdownHeading" style="margin:16px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">2. Branch-Wise Cluster Summary</h3>
+      <div class="table-wrap">
+        <table id="coordBranchBreakdownTable"></table>
+      </div>
+
+      <h3 style="margin:16px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">3. Range Consolidated Cluster Performance (All 10 Items)</h3>
+      <div class="perf-grid" id="coordConsolidatedCards"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin:18px 0 8px 0;">
+        <h3 id="coordTrendSectionTitle" style="margin:0; font-size:14.5px; color:var(--cbi-green);">4. Cluster Activity Trend (Last 7 Working Days)</h3>
+        <span id="coordTrendTotalBadge" style="font-size:12.5px; font-weight:700; color:var(--cbi-green); background:#d3f9d8; padding:3px 8px; border-radius:6px;"></span>
+      </div>
+
+      <div class="trend-filter-bar no-print" id="coordTrendFilterBar">
+        <button type="button" class="trend-btn active" onclick="switchCoordTrendMetric(this, 0, 'Saving A/c Opened (Total)')">Saving A/c</button>
+        <button type="button" class="trend-btn" onclick="switchCoordTrendMetric(this, 3, 'CD A/c Opened (Total)')">CD A/c</button>
+        <button type="button" class="trend-btn" onclick="switchCoordTrendMetric(this, 5, 'PMJJBY Registered')">PMJJBY</button>
+        <button type="button" class="trend-btn" onclick="switchCoordTrendMetric(this, 6, 'PMSBY Registered')">PMSBY</button>
+        <button type="button" class="trend-btn" onclick="switchCoordTrendMetric(this, 7, 'PPF A/c Opened')">PPF A/c</button>
+        <button type="button" class="trend-btn" onclick="switchCoordTrendMetric(this, 8, 'Sukanya A/c Opened')">Sukanya A/c</button>
+        <button type="button" class="trend-btn" onclick="switchCoordTrendMetric(this, 9, 'Cent eeZ Registered')">Cent eeZ</button>
+      </div>
+
+      <div class="trend-chart-box" id="coordTrendBox"></div>
+
+      <div class="toolbar-box">
+        <div id="coordTableHeading" style="font-size:14px; font-weight:700; color:var(--cbi-green);">
+          5. Date-Wise Detailed Records (With Branch)
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="coordTableBranchFilter" onchange="renderCoordDetailTableRows()" style="width:auto; min-width:150px; padding:5px 8px; font-size:12px; margin-bottom:0;">
+            <option value="ALL">All Assigned Branches</option>
+          </select>
+          <select id="coordTableStatusFilter" onchange="renderCoordDetailTableRows()" style="width:auto; min-width:135px; padding:5px 8px; font-size:12px; margin-bottom:0;">
+            <option value="ALL">All Statuses</option>
+            <option value="SUBMITTED">Submitted Only</option>
+            <option value="MISSING">No Report Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="coordTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: REPORTING STATUS MATRIX (LOCKED WITH SAME RO PIN) -->
+  <div id="statusView">
+    <div id="statusPinLockBox" class="pin-lock-box no-print">
+      <div style="font-size:32px; margin-bottom:6px;">🔐</div>
+      <h3 style="margin:0 0 6px 0; color:#146c43;">Regional Office Access</h3>
+      <p style="font-size:12.5px; color:#6c757d; margin-top:0;">Enter 4-digit PIN to view Reporting Status Matrix</p>
+      <form onsubmit="verifyPinForStatus(event)">
+        <input type="password" id="statusPinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" required>
+        <div id="statusPinError" class="pin-error">❌ Incorrect PIN. Please try again.</div>
+        <button type="submit" class="btn-submit" id="statusUnlockBtn">UNLOCK REPORTING STATUS</button>
+      </form>
+    </div>
+
+    <div id="statusContent">
+      <div class="no-print" style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:10px; padding:15px; margin-bottom:15px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; color:var(--cbi-green); font-size:15px;">Date-Range Branch Reporting Status Matrix</h3>
+          <button class="btn-action" style="background:#dc3545; color:#fff;" onclick="lockAllPinViews()">🔒 Lock</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;">
+          <div>
+            <label>From Date *</label>
+            <input type="date" id="statusFromDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+          </div>
+          <div>
+            <label>To Date (Max: Today) *</label>
+            <input type="date" id="statusToDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+          </div>
+          <div>
+            <label>RO Coordinator</label>
+            <select id="statusCoordFilter" style="margin-bottom:0;">
+              <option value="ALL">All Coordinators</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-submit" style="padding:10px 14px; font-size:12.5px; height:42px; flex:1;" onclick="loadStatusMatrix()">View Matrix</button>
+            <button type="button" class="btn-action" id="btnExportStatusPDF" style="background:#343a40; color:#fff; display:none; height:42px;" onclick="exportStatusMatrixPDF()">🖨️ Export PDF</button>
+            <button type="button" class="btn-action" id="btnExportStatusCSV" style="background:#198754; color:#fff; display:none; height:42px;" onclick="exportStatusMatrixCSV()">📥 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="statusLoading" style="display:none;">
+        <div class="cbi-spinner-box">
+          <svg class="cbi-rotating-emblem" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <use href="#cbiArm" />
+            <use href="#cbiArm" transform="rotate(90 100 100)" />
+            <use href="#cbiArm" transform="rotate(180 100 100)" />
+            <use href="#cbiArm" transform="rotate(270 100 100)" />
+            <polygon points="100,74 126,100 100,126 74,100" fill="#ffffff" />
+          </svg>
+          <div style="margin-top:14px; font-size:13px; font-weight:700; color:var(--cbi-green); letter-spacing:0.3px;">
+            Generating Reporting Status Matrix...
+          </div>
+        </div>
+      </div>
+
+      <div id="statusResults" style="display:none;">
+        <div id="statusPrintHeader">
+          <div style="font-size:15px; font-weight:800; color:#146c43;">CENTRAL BANK OF INDIA - SIWAN REGION</div>
+          <div id="statusPrintSubHeader" style="font-size:11px; font-weight:700; color:#212529; margin-top:2px;"></div>
+          <div style="font-size:10px; color:#495057; margin-top:3px;">
+            Legend: <b>Green Tick</b> = On-Time (&le; 7:00 PM) &nbsp;|&nbsp;
+            <b>Yellow Stop</b> = Delayed (&gt; 7:00 PM) &nbsp;|&nbsp;
+            <b>Red Cross</b> = Not Reported
+          </div>
+        </div>
+
+        <div class="kpi-bar no-print" id="statusKpiBar"></div>
+
+        <div class="legend-bar no-print" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+            <span class="legend-item">
+              <span class="status-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#198754"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Reported On-Time (&le; 7:00 PM)
+            </span>
+            <span class="legend-item">
+              <span class="status-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" fill="#f59f00" stroke="#b45309" stroke-width="1.2"/><rect x="7" y="10.5" width="10" height="3" rx="1" fill="#fff"/></svg>
+              </span>
+              Delayed Report (&gt; 7:00 PM)
+            </span>
+            <span class="legend-item">
+              <span class="status-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dc3545"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+              </span>
+              Not Reported
+            </span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="statusPdfModeBadge" style="font-size:11px; background:#e8f5e9; color:#146c43; padding:3px 8px; border-radius:5px; border:1px solid #c3e6cb;"></span>
+            <input type="text" id="statusBranchSearch" oninput="filterStatusMatrixTable()" placeholder="🔍 Filter Branch..." style="width:170px; padding:5px 9px; font-size:12px; margin-bottom:0;">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="status-matrix-table" id="statusMatrixTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: EXECUTIVE SUMMARY -->
+  <div id="summaryView">
+    <div id="pinLockBox" class="pin-lock-box no-print">
+      <div style="font-size:32px; margin-bottom:6px;">🔐</div>
+      <h3 style="margin:0 0 6px 0; color:#146c43;">Regional Office Access</h3>
+      <p style="font-size:12.5px; color:#6c757d; margin-top:0;">Enter 4-digit PIN to view Executive Summary</p>
+      <form onsubmit="verifyPinAndLoad(event)">
+        <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" required>
+        <div id="pinError" class="pin-error">❌ Incorrect PIN. Please try again.</div>
+        <button type="submit" class="btn-submit" id="unlockBtn">UNLOCK EXECUTIVE SUMMARY</button>
+      </form>
+    </div>
+
+    <div id="summaryContent">
+      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:12px;">
+        <div style="min-width:160px;">
+          <label>Select Report Date</label>
+          <input type="date" id="summaryDateInput" onchange="loadSummary()" style="margin-bottom:0;">
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; flex:1;">
+          <button class="btn-action btn-copy" onclick="loadSummary()">🔄 Refresh</button>
+          <button class="btn-action btn-wa" onclick="copyBossSummaryText()">📋 Copy Summary</button>
+          <button class="btn-action" style="background:#198754; color:#fff;" onclick="exportSummaryCSV()">📥 Export CSV / Excel</button>
+          <button class="btn-action" style="background:#fd7e14; color:#fff;" onclick="copyPendingList()">⚠️ Copy Pending</button>
+          <button class="btn-action" style="background:#0dcaf0; color:#000; font-weight:700;" onclick="openCoordinatorPendencyModal()">📋 Coordinator Pendency</button>
+          <button class="btn-action" style="background:#343a40; color:#fff;" onclick="window.print()">🖨️ Print / PDF</button>
+          <button class="btn-action" style="background:#dc3545; color:#fff;" onclick="lockAllPinViews()">🔒 Lock</button>
+        </div>
+      </div>
+
+      <div class="kpi-bar">
+        <div class="kpi-card">
+          <div>Branches Submitted</div>
+          <div class="num" id="kpiSubmitted">0 / 0</div>
+        </div>
+        <div class="kpi-card pending">
+          <div>Pending Branches</div>
+          <div class="num" id="kpiPending">0</div>
+        </div>
+        <div class="kpi-card success">
+          <div>On-Time (≤ 7:00 PM)</div>
+          <div class="num" id="kpiOnTime">0</div>
+        </div>
+        <div class="kpi-card blue">
+          <div>Late (&gt; 7:00 PM)</div>
+          <div class="num" id="kpiLate">0</div>
+        </div>
+      </div>
+
+      <h3 style="margin:12px 0 6px 0; font-size:15px; color:#146c43;">1. Regional Executive Summary (Consolidated - ABH DPR)</h3>
+      <div class="table-wrap">
+        <table id="execSummaryTable"></table>
+      </div>
+
+      <div class="widget-grid" id="leaderboardGrid"></div>
+
+      <div class="toolbar-box no-print">
+        <div id="branchTableHeading" style="font-size:13.5px; font-weight:700; color:var(--cbi-green);">
+          2. Branch-Wise Detailed Progress
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="tableSearchInput" oninput="filterBranchTable()" placeholder="🔍 Filter Branch Name..." style="width:180px; padding:6px 10px; font-size:12.5px; margin-bottom:0;">
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="btn-action" style="background:#495057; color:#fff;" onclick="toggleColumns('all')">All Columns</button>
+            <button class="btn-action" style="background:#146c43; color:#fff;" onclick="toggleColumns('biz')">Main Metrics Only</button>
+            <button class="btn-action" style="background:#6f42c1; color:#fff;" onclick="toggleColumns('sub')">Sub-Metrics Only</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="branchTable"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for Coordinator Pendency Report -->
+<div id="coordinatorPendencyModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center; padding:15px;">
+  <div style="background:#fff; border-radius:12px; max-width:550px; width:100%; padding:20px; box-shadow:0 4px 20px rgba(0,0,0,0.2);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #dee2e6; padding-bottom:8px;">
+      <h3 style="margin:0; color:var(--cbi-green); font-size:16px;">Coordinator-wise Pendency Report (ABH DPR)</h3>
+      <button onclick="closeCoordinatorPendencyModal()" style="background:none; border:none; font-size:20px; cursor:pointer; font-weight:bold;">&times;</button>
+    </div>
+    <p style="font-size:12px; color:#6c757d; margin-bottom:8px;">Copy the pendency report below:</p>
+    <textarea id="coordPendencyTextarea" rows="10" readonly style="width:100%; font-family:monospace; font-size:12px; padding:10px; border:1px solid #ced4da; border-radius:6px; background:#f8f9fa; resize:vertical;"></textarea>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn-action btn-copy" style="flex:1; padding:10px;" onclick="copyCoordPendencyText()">📋 Copy Text</button>
+      <button class="btn-action btn-reset" style="flex:1; margin-top:0; padding:10px;" onclick="closeCoordinatorPendencyModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // STEP 3 CONFIGURATION: PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+  // =========================================================================
+  const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwuWBmhSiEI96u_3wpORJxbQr4qTByenBzKRDkpsc5bNFlGxfF6TF7xEg0FHPKNp8Gv/exec";
+
+  /**
+   * Bridge function replacing google.script.run for the standalone PWA
+   */
+  function callGasApi(action, params) {
+    if (!GAS_API_URL || GAS_API_URL.indexOf("PASTE_YOUR_WEB_APP") > -1) {
+      return Promise.reject(new Error("Please paste your Google Apps Script /exec URL into GAS_API_URL inside index.html."));
+    }
+    const payload = Object.assign({ action: action }, params || {});
+    return fetch(GAS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      redirect: "follow",
+      body: JSON.stringify(payload)
+    }).then(function(response) {
+      if (!response.ok) {
+        throw new Error("Network error (" + response.status + ")");
+      }
+      return response.json();
+    });
+  }
+
+  // Register Service Worker & PWA Install Prompt
+  let deferredInstallPrompt = null;
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("sw.js").catch(function(err) {
+        console.log("SW registration skipped:", err);
+      });
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    var installBtn = document.getElementById("btnInstallPwa");
+    if (installBtn) installBtn.style.display = "inline-block";
+  });
+
+  function triggerPwaInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function() {
+      deferredInstallPrompt = null;
+      var installBtn = document.getElementById("btnInstallPwa");
+      if (installBtn) installBtn.style.display = "none";
+    });
+  }
+
+  function updateOnlineBadge() {
+    var pill = document.getElementById("connStatusPill");
+    if (!pill) return;
+    if (navigator.onLine) {
+      pill.textContent = "🟢 Online";
+      pill.classList.remove("offline");
+    } else {
+      pill.textContent = "🔴 Offline (Internet Required to Sync)";
+      pill.classList.add("offline");
+    }
+  }
+  window.addEventListener("online", updateOnlineBadge);
+  window.addEventListener("offline", updateOnlineBadge);
+
+  // =========================================================================
+  // APPLICATION STATE & LOGIC
+  // =========================================================================
+  var DPR_START_ISO = '2026-11-23';
+  var DPR_START_DISPLAY = '23/11/2026';
+  var SESSION_TIMEOUT_SECONDS = 300;
+
+  var BRANCH_COORDINATORS = {};
+  var BRANCHES = [];
+
+  var staffSessionToken = "";
+  var loggedStaffUser = null;
+  var sessionExpiresAt = 0;
+  var sessionCountdownInterval = null;
+
+  var sessionPin = "";
+  var latestSummaryData = null;
+  var latestPendingBranches = [];
+  var currentSummaryDateFormatted = "";
+  var latestIndividualData = null;
+  var latestCoordinatorData = null;
+  var latestStatusMatrixData = null;
+  var currentSortCol = -1;
+  var currentSortAsc = true;
+  var currentColumnView = 'all';
+
+  var currentTrendMetric = { idx: 0, name: 'Saving A/c Opened (Total)' };
+  var currentCoordTrendMetric = { idx: 0, name: 'Saving A/c Opened (Total)' };
+
+  function initApp() {
+    updateOnlineBadge();
+
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+    var defaultDateISO = todayISO >= DPR_START_ISO ? todayISO : DPR_START_ISO;
+
+    var dateInputs = [
+      { id: 'reportDateInput', val: defaultDateISO, useMin: true },
+      { id: 'summaryDateInput', val: defaultDateISO, useMin: false },
+      { id: 'indFromDate', val: DPR_START_ISO, useMin: true },
+      { id: 'indToDate', val: defaultDateISO, useMin: true },
+      { id: 'coordFromDate', val: DPR_START_ISO, useMin: true },
+      { id: 'coordToDate', val: defaultDateISO, useMin: true },
+      { id: 'statusFromDate', val: DPR_START_ISO, useMin: true },
+      { id: 'statusToDate', val: defaultDateISO, useMin: true }
+    ];
+
+    dateInputs.forEach(function(item) {
+      var el = document.getElementById(item.id);
+      if (el) {
+        if (item.useMin) el.min = DPR_START_ISO;
+        el.value = item.val;
+        if (todayISO >= DPR_START_ISO) el.max = todayISO;
+      }
+    });
+
+    document.querySelectorAll('input[type="number"]').forEach(function(inp) {
+      inp.addEventListener('focus', function() {
+        if (this.value === '0') this.value = '';
+      });
+      inp.addEventListener('blur', function() {
+        if (this.value === '') this.value = '0';
+      });
+    });
+
+    callGasApi('getInitialAppConfig', {})
+      .then(function(cfg) {
+        if (cfg) {
+          BRANCH_COORDINATORS = cfg.branchCoordinators || {};
+          BRANCHES = (cfg.branches || Object.keys(BRANCH_COORDINATORS)).slice().sort();
+          if (cfg.sessionTimeoutSeconds) {
+            SESSION_TIMEOUT_SECONDS = Number(cfg.sessionTimeoutSeconds) || 300;
+          }
+        }
+        populateEntryBranchOptions(BRANCHES);
+        populateIndBranchOptions(BRANCHES);
+        populateCoordinatorDropdowns();
+        restoreStaffSession();
+      })
+      .catch(function(err) {
+        alert("Connection notice: " + err.message);
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+
+  function populateEntryBranchOptions(list) {
+    var branchSel = document.getElementById('branchName');
+    if (!branchSel) return;
+    branchSel.innerHTML = '<option value="">-- Select your Branch --</option>';
+    list.forEach(function(b) {
+      var opt = document.createElement('option');
+      opt.value = b;
+      opt.textContent = b;
+      branchSel.appendChild(opt);
+    });
+  }
+
+  function populateIndBranchOptions(list) {
+    var indSelect = document.getElementById('indBranchSelect');
+    if (!indSelect) return;
+    indSelect.innerHTML = '<option value="">-- Select your Branch --</option>';
+    list.forEach(function(b) {
+      var opt = document.createElement('option');
+      opt.value = b;
+      opt.textContent = b;
+      indSelect.appendChild(opt);
+    });
+  }
+
+  function populateCoordinatorDropdowns() {
+    var uniqueSet = {};
+    Object.keys(BRANCH_COORDINATORS).forEach(function(b) {
+      var c = String(BRANCH_COORDINATORS[b] || '').trim().toUpperCase();
+      if (c) uniqueSet[c] = true;
+    });
+    var sortedCoords = Object.keys(uniqueSet).sort();
+
+    var coordSel = document.getElementById('coordSelect');
+    if (coordSel) {
+      coordSel.innerHTML = '<option value="">-- Select Coordinator --</option>';
+      sortedCoords.forEach(function(c) {
+        var opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        coordSel.appendChild(opt);
+      });
+    }
+
+    var statusCoordSel = document.getElementById('statusCoordFilter');
+    if (statusCoordSel) {
+      statusCoordSel.innerHTML = '<option value="ALL">All Coordinators (' + BRANCHES.length + ' Branches)</option>';
+      sortedCoords.forEach(function(c) {
+        var opt2 = document.createElement('option');
+        opt2.value = c;
+        opt2.textContent = c;
+        statusCoordSel.appendChild(opt2);
+      });
+    }
+  }
+
+  // ==========================================
+  // 300-SECOND SESSION TIMER & LOGIN LOGIC
+  // ==========================================
+  function startSessionCountdown(expiresAtTimestamp) {
+    stopSessionCountdown();
+    sessionExpiresAt = expiresAtTimestamp;
+
+    function updateTimerTick() {
+      var remainingMs = sessionExpiresAt - Date.now();
+      var badge = document.getElementById('sessionCountdownBadge');
+
+      if (remainingMs <= 0) {
+        stopSessionCountdown();
+        logoutStaff(true);
+        return;
+      }
+
+      var totalSecs = Math.ceil(remainingMs / 1000);
+      var mins = Math.floor(totalSecs / 60);
+      var secs = totalSecs % 60;
+      var formatted = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+
+      if (badge) {
+        badge.textContent = '⏱️ ' + formatted;
+        if (totalSecs <= 30) {
+          badge.classList.add('warning');
+        } else {
+          badge.classList.remove('warning');
+        }
+      }
+    }
+
+    updateTimerTick();
+    sessionCountdownInterval = setInterval(updateTimerTick, 1000);
+  }
+
+  function stopSessionCountdown() {
+    if (sessionCountdownInterval) {
+      clearInterval(sessionCountdownInterval);
+      sessionCountdownInterval = null;
+    }
+  }
+
+  function toggleStaffPwd() {
+    var pwdEl = document.getElementById('loginPassword');
+    pwdEl.type = (pwdEl.type === 'password') ? 'text' : 'password';
+  }
+
+  function handleStaffLogin(e) {
+    e.preventDefault();
+    var empId = document.getElementById('loginEmpId').value.trim();
+    var pwd = document.getElementById('loginPassword').value.trim();
+    var errBox = document.getElementById('staffLoginError');
+    var btn = document.getElementById('staffLoginBtn');
+
+    errBox.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Verifying Credentials...';
+
+    callGasApi('authenticateStaff', { empId: empId, password: pwd })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.textContent = 'VERIFY & UNLOCK FORM';
+        if (res && res.status === 'success') {
+          var ttl = res.timeoutSeconds || SESSION_TIMEOUT_SECONDS;
+          var exp = (res.user && res.user.expiresAt) ? res.user.expiresAt : (Date.now() + ttl * 1000);
+          sessionStorage.setItem('abh_staff_token', res.token);
+          sessionStorage.setItem('abh_staff_expires', String(exp));
+          applyLoggedInStaffState(res.token, res.user, exp);
+        } else {
+          errBox.textContent = '❌ ' + (res && res.message ? res.message : 'Login failed.');
+          errBox.style.display = 'block';
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'VERIFY & UNLOCK FORM';
+        errBox.textContent = '❌ Server error: ' + err.message;
+        errBox.style.display = 'block';
+      });
+  }
+
+  function restoreStaffSession() {
+    var savedToken = sessionStorage.getItem('abh_staff_token');
+    var savedExp = Number(sessionStorage.getItem('abh_staff_expires')) || 0;
+
+    if (!savedToken) return;
+    if (savedExp && Date.now() >= savedExp) {
+      sessionStorage.removeItem('abh_staff_token');
+      sessionStorage.removeItem('abh_staff_expires');
+      return;
+    }
+
+    callGasApi('validateSessionToken', { token: savedToken })
+      .then(function(user) {
+        if (user) {
+          var exp = user.expiresAt || savedExp || (Date.now() + SESSION_TIMEOUT_SECONDS * 1000);
+          applyLoggedInStaffState(savedToken, user, exp);
+        } else {
+          sessionStorage.removeItem('abh_staff_token');
+          sessionStorage.removeItem('abh_staff_expires');
+        }
+      })
+      .catch(function() {});
+  }
+
+  function applyLoggedInStaffState(token, user, exp) {
+    staffSessionToken = token;
+    loggedStaffUser = user;
+
+    document.getElementById('staffLoginBox').style.display = 'none';
+    document.getElementById('formSectionWrapper').style.display = 'block';
+
+    startSessionCountdown(exp);
+
+    var branchSel = document.getElementById('branchName');
+    var lockInd = document.getElementById('branchLockIndicator');
+
+    if (user.role === 'ADMIN' && user.branch === 'ALL') {
+      populateEntryBranchOptions(BRANCHES);
+      branchSel.disabled = false;
+      branchSel.classList.remove('locked-branch');
+      lockInd.textContent = '(RO Admin Access - All ' + BRANCHES.length + ' Branches)';
+      branchSel.value = '';
+      document.getElementById('formCoordinatorBadge').style.display = 'none';
+      document.getElementById('loggedStaffLabel').textContent =
+        user.empId + (user.empName ? ' (' + user.empName + ')' : '') + ' | RO Admin';
+
+    } else if (user.role === 'COORDINATOR') {
+      var assigned = (user.allowedBranches || []).slice().sort();
+      populateEntryBranchOptions(assigned);
+      branchSel.disabled = false;
+      branchSel.classList.remove('locked-branch');
+      lockInd.textContent = '🔓 (Coordinator Access: ' + assigned.length + ' Assigned Branches)';
+      branchSel.value = '';
+      document.getElementById('formCoordinatorBadge').style.display = 'none';
+      document.getElementById('loggedStaffLabel').textContent =
+        user.empId + (user.empName ? ' (' + user.empName + ')' : '') + ' | Coordinator (' + assigned.length + ' Branches)';
+
+    } else {
+      populateEntryBranchOptions(BRANCHES);
+      branchSel.value = user.branch;
+      branchSel.disabled = true;
+      branchSel.classList.add('locked-branch');
+      lockInd.textContent = '🔒 (Auto-Locked)';
+      document.getElementById('loggedStaffLabel').textContent =
+        user.empId + (user.empName ? ' (' + user.empName + ')' : '') + ' | Branch: ' + user.branch;
+      onBranchChange();
+      checkForExistingReport();
+    }
+  }
+
+  function logoutStaff(isAutoTimeout) {
+    stopSessionCountdown();
+    var oldToken = staffSessionToken;
+    staffSessionToken = '';
+    loggedStaffUser = null;
+    sessionExpiresAt = 0;
+
+    sessionStorage.removeItem('abh_staff_token');
+    sessionStorage.removeItem('abh_staff_expires');
+
+    document.getElementById('staffLoginForm').reset();
+    document.getElementById('staffLoginError').style.display = 'none';
+    document.getElementById('formSectionWrapper').style.display = 'none';
+    document.getElementById('confirmationBox').style.display = 'none';
+    document.getElementById('dprForm').style.display = 'block';
+    document.getElementById('staffLoginBox').style.display = 'block';
+
+    if (oldToken) {
+      callGasApi('logoutStaffSession', { token: oldToken }).catch(function() {});
+    }
+
+    if (isAutoTimeout) {
+      alert('⏱️ Your 300-second login session has expired. Please log in again to continue.');
+    }
+  }
+
+  // ==========================================
+  // FORM & COORDINATOR HANDLERS
+  // ==========================================
+  function onBranchChange() {
+    var branch = document.getElementById('branchName').value;
+    var badge = document.getElementById('formCoordinatorBadge');
+    var nameSpan = document.getElementById('formCoordinatorName');
+    if (branch && BRANCH_COORDINATORS[branch]) {
+      nameSpan.textContent = BRANCH_COORDINATORS[branch];
+      badge.style.display = 'block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function onIndBranchChange() {
+    var branch = document.getElementById('indBranchSelect').value;
+    var badge = document.getElementById('indCoordinatorBadge');
+    var nameSpan = document.getElementById('indCoordinatorName');
+    if (branch && BRANCH_COORDINATORS[branch]) {
+      nameSpan.textContent = BRANCH_COORDINATORS[branch];
+      badge.style.display = 'block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function onCoordSelectChange() {
+    var coord = document.getElementById('coordSelect').value;
+    var badge = document.getElementById('coordBranchesBadge');
+    var countSpan = document.getElementById('coordBranchCount');
+    var listSpan = document.getElementById('coordBranchesList');
+
+    if (!coord) {
+      badge.style.display = 'none';
+      return;
+    }
+
+    var assigned = BRANCHES.filter(function(b) {
+      return String(BRANCH_COORDINATORS[b]).trim().toUpperCase() === coord;
+    });
+
+    countSpan.textContent = assigned.length;
+    listSpan.textContent = assigned.join(', ');
+    badge.style.display = 'block';
+  }
+
+  function checkForExistingReport() {
+    var branch = document.getElementById('branchName').value;
+    var isoDate = document.getElementById('reportDateInput').value;
+    var banner = document.getElementById('existingBanner');
+    if (!branch || !isoDate) {
+      banner.style.display = 'none';
+      return;
+    }
+
+    var formattedDate = formatDateDDMMYYYY(isoDate);
+    callGasApi('checkExistingSubmission', { reportDate: formattedDate, branchName: branch })
+      .then(function(res) {
+        if (res && res.exists) {
+          banner.innerHTML = 'ℹ️ <b>Existing ABH report found</b> for <u>' + branch + '</u> on <u>' + formattedDate + '</u> (Recorded at ' + res.timestamp + '). Form has been pre-filled. Submitting will update this record.';
+          banner.style.display = 'block';
+
+          for (var i = 1; i <= 10; i++) {
+            var el = document.getElementById('f' + i);
+            if (el) el.value = res.metrics[i - 1];
+            updateWords('f' + i, 'w' + i);
+          }
+        } else {
+          banner.style.display = 'none';
+        }
+      })
+      .catch(function() {});
+  }
+
+  function numToIndianWords(num) {
+    if (isNaN(num) || num === null || num === undefined || num === '') return 'Zero';
+    var val = Math.floor(parseFloat(num));
+    if (val === 0) return 'Zero';
+
+    var ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 
+                'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+    function convertTwoDigits(n) {
+      if (n < 20) return ones[n];
+      var t = Math.floor(n / 10);
+      var rem = n % 10;
+      return tens[t] + (rem ? ' ' + ones[rem] : '');
+    }
+
+    function convertThreeDigits(n) {
+      var h = Math.floor(n / 100);
+      var rem = n % 100;
+      var str = '';
+      if (h) str += ones[h] + ' Hundred';
+      if (rem) str += (str ? ' ' : '') + convertTwoDigits(rem);
+      return str;
+    }
+
+    var crore = Math.floor(val / 10000000);
+    val %= 10000000;
+    var lakh = Math.floor(val / 100000);
+    val %= 100000;
+    var thousand = Math.floor(val / 1000);
+    var hundred = val % 1000;
+
+    var res = [];
+    if (crore) res.push(convertThreeDigits(crore) + ' Crore');
+    if (lakh) res.push(convertTwoDigits(lakh) + ' Lakh');
+    if (thousand) res.push(convertThreeDigits(thousand) + ' Thousand');
+    if (hundred) res.push(convertThreeDigits(hundred));
+
+    return res.join(' ');
+  }
+
+  function updateWords(inputId, wordId) {
+    var val = document.getElementById(inputId).value;
+    document.getElementById(wordId).textContent = '👉 ' + numToIndianWords(val);
+  }
+
+  function formatDateDDMMYYYY(isoStr) {
+    if (!isoStr) return '';
+    var parts = isoStr.split('-');
+    return parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+
+    if (!staffSessionToken || (sessionExpiresAt && Date.now() >= sessionExpiresAt)) {
+      logoutStaff(true);
+      return;
+    }
+    
+    var isoDate = document.getElementById('reportDateInput').value;
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+    
+    if (isoDate < DPR_START_ISO) {
+      alert('DPR reporting starts on ' + DPR_START_DISPLAY + '. Earlier dates are not allowed.');
+      return;
+    }
+    if (isoDate > todayISO) {
+      alert('Future dates are not allowed for reporting.');
+      return;
+    }
+
+    var f1 = Number(document.getElementById('f1').value) || 0;
+    var f2 = Number(document.getElementById('f2').value) || 0;
+    var f3 = Number(document.getElementById('f3').value) || 0;
+    var f4 = Number(document.getElementById('f4').value) || 0;
+    var f5 = Number(document.getElementById('f5').value) || 0;
+
+    if (f1 < f2 || f1 < f3) {
+      alert('❌ Validation Error: Item 1 (Saving A/c Total) must be >= Item 2 (Cent Queen) and Item 3 (Through Tab).');
+      document.getElementById('f1').focus();
+      return;
+    }
+
+    if (f4 < f5) {
+      alert('❌ Validation Error: Item 4 (CD A/c Total) must be >= Item 5 (Cent Vyavsay).');
+      document.getElementById('f4').focus();
+      return;
+    }
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    var formattedDate = formatDateDDMMYYYY(isoDate);
+
+    var payload = {
+      token: staffSessionToken,
+      reportDate: formattedDate,
+      branchName: document.getElementById('branchName').value
+    };
+    for (var i = 1; i <= 10; i++) {
+      payload['f' + i] = document.getElementById('f' + i).value || 0;
+    }
+
+    callGasApi('submitReport', { data: payload })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.textContent = 'SUBMIT REPORT';
+        if (res.status === 'success') {
+          payload.branchName = res.branchName || payload.branchName;
+          showWhatsAppConfirmation(payload);
+        } else if (res.status === 'unauthorized') {
+          alert(res.message);
+          if (res.message.toLowerCase().indexOf('expired') > -1) {
+            logoutStaff(false);
+          }
+        } else {
+          alert('Error saving report: ' + res.message);
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'SUBMIT REPORT';
+        alert('Submission failed: ' + err.message);
+      });
+  }
+
+  function showWhatsAppConfirmation(d) {
+    var msg = '✅ *DAILY PROGRESS BY ASSISTANT BRANCH HEADS - SIWAN REGION*\n' +
+      '📅 *Date:* ' + d.reportDate + '\n' +
+      '🏦 *Branch:* ' + d.branchName + '\n' +
+      '────────────────────\n' +
+      '*1. Saving A/c Opened Total:* ' + d.f1 + ' (Cent Queen: ' + d.f2 + ' | Tab: ' + d.f3 + ')\n' +
+      '*2. CD A/c Opened Total:* ' + d.f4 + ' (Cent Vyavsay: ' + d.f5 + ')\n' +
+      '*3. PMJJBY Registered:* ' + d.f6 + '\n' +
+      '*4. PMSBY Registered:* ' + d.f7 + '\n' +
+      '*5. PPF A/c Opened:* ' + d.f8 + '\n' +
+      '*6. Sukanya A/c Opened:* ' + d.f9 + '\n' +
+      '*7. Cent eeZ Registered:* ' + d.f10 + '\n' +
+      '────────────────────\n' +
+      '✔️ *Report Submitted Successfully*';
+
+    document.getElementById('whatsappText').textContent = msg;
+    document.getElementById('waShareLink').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    document.getElementById('dprForm').style.display = 'none';
+    document.getElementById('confirmationBox').style.display = 'block';
+  }
+
+  function copyConfirmation() {
+    var text = document.getElementById('whatsappText').textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      alert('Copied! Now paste it into the WhatsApp group.');
+    });
+  }
+
+  function resetForm() {
+    if (!staffSessionToken || (sessionExpiresAt && Date.now() >= sessionExpiresAt)) {
+      logoutStaff(true);
+      return;
+    }
+
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+    document.getElementById('reportDateInput').value = todayISO >= DPR_START_ISO ? todayISO : DPR_START_ISO;
+    document.getElementById('existingBanner').style.display = 'none';
+    
+    for (var i = 1; i <= 10; i++) {
+      var inp = document.getElementById('f' + i);
+      if (inp) inp.value = '0';
+      var el = document.getElementById('w' + i);
+      if (el) el.textContent = 'Zero';
+    }
+
+    if (loggedStaffUser && loggedStaffUser.role === 'STAFF') {
+      document.getElementById('branchName').value = loggedStaffUser.branch;
+      onBranchChange();
+      checkForExistingReport();
+    } else {
+      document.getElementById('branchName').value = '';
+      document.getElementById('formCoordinatorBadge').style.display = 'none';
+    }
+
+    document.getElementById('confirmationBox').style.display = 'none';
+    document.getElementById('dprForm').style.display = 'block';
+  }
+
+  function switchView(view) {
+    var main = document.getElementById('mainContainer');
+    var formView = document.getElementById('formView');
+    var indView = document.getElementById('individualView');
+    var coordView = document.getElementById('coordinatorView');
+    var statusView = document.getElementById('statusView');
+    var sumView = document.getElementById('summaryView');
+
+    var tabForm = document.getElementById('tabForm');
+    var tabInd = document.getElementById('tabIndividual');
+    var tabCoord = document.getElementById('tabCoordinator');
+    var tabStatus = document.getElementById('tabStatus');
+    var tabSum = document.getElementById('tabSummary');
+
+    [tabForm, tabInd, tabCoord, tabStatus, tabSum].forEach(function(t) {
+      if (t) t.classList.remove('active');
+    });
+    formView.style.display = 'none';
+    indView.style.display = 'none';
+    coordView.style.display = 'none';
+    statusView.style.display = 'none';
+    sumView.style.display = 'none';
+
+    if (view === 'form') {
+      main.classList.remove('wide');
+      formView.style.display = 'block';
+      tabForm.classList.add('active');
+    } else if (view === 'individual') {
+      main.classList.add('wide');
+      indView.style.display = 'block';
+      tabInd.classList.add('active');
+    } else if (view === 'coordinator') {
+      main.classList.add('wide');
+      coordView.style.display = 'block';
+      tabCoord.classList.add('active');
+    } else if (view === 'status') {
+      statusView.style.display = 'block';
+      tabStatus.classList.add('active');
+      if (sessionPin) {
+        main.classList.add('wide');
+        document.getElementById('statusPinLockBox').style.display = 'none';
+        document.getElementById('statusContent').style.display = 'block';
+        loadStatusMatrix();
+      } else {
+        main.classList.remove('wide');
+        document.getElementById('statusPinLockBox').style.display = 'block';
+        document.getElementById('statusContent').style.display = 'none';
+        document.getElementById('statusPinInput').focus();
+      }
+    } else if (view === 'summary') {
+      sumView.style.display = 'block';
+      tabSum.classList.add('active');
+      if (sessionPin) {
+        main.classList.add('wide');
+        document.getElementById('pinLockBox').style.display = 'none';
+        document.getElementById('summaryContent').style.display = 'block';
+        loadSummary();
+      } else {
+        main.classList.remove('wide');
+        document.getElementById('pinLockBox').style.display = 'block';
+        document.getElementById('summaryContent').style.display = 'none';
+        document.getElementById('pinInput').focus();
+      }
+    }
+  }
+
+  function lockAllPinViews() {
+    sessionPin = "";
+    document.getElementById('mainContainer').classList.remove('wide');
+    document.getElementById('summaryContent').style.display = 'none';
+    document.getElementById('pinLockBox').style.display = 'block';
+    document.getElementById('statusContent').style.display = 'none';
+    document.getElementById('statusPinLockBox').style.display = 'block';
+  }
+
+  // ==========================================
+  // REPORTING STATUS MATRIX FUNCTIONS
+  // ==========================================
+  function verifyPinForStatus(e) {
+    e.preventDefault();
+    var enteredPin = document.getElementById('statusPinInput').value;
+    var btn = document.getElementById('statusUnlockBtn');
+    btn.disabled = true;
+    btn.textContent = 'Verifying...';
+    document.getElementById('statusPinError').style.display = 'none';
+
+    var fromDate = document.getElementById('statusFromDate').value;
+    var toDate = document.getElementById('statusToDate').value;
+    var coordFilter = document.getElementById('statusCoordFilter').value;
+
+    callGasApi('getReportingStatusMatrix', {
+      fromIsoDate: fromDate,
+      toIsoDate: toDate,
+      coordinatorFilter: coordFilter,
+      enteredPin: enteredPin
+    })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.textContent = 'UNLOCK REPORTING STATUS';
+        if (res.status === 'unauthorized') {
+          document.getElementById('statusPinError').style.display = 'block';
+          document.getElementById('statusPinInput').value = '';
+          document.getElementById('statusPinInput').focus();
+        } else {
+          sessionPin = enteredPin;
+          document.getElementById('statusPinInput').value = '';
+          document.getElementById('statusPinLockBox').style.display = 'none';
+          document.getElementById('statusContent').style.display = 'block';
+          document.getElementById('mainContainer').classList.add('wide');
+          renderStatusMatrix(res);
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'UNLOCK REPORTING STATUS';
+        alert('Error verifying PIN: ' + err.message);
+      });
+  }
+
+  function loadStatusMatrix() {
+    if (!sessionPin) return;
+    var fromDate = document.getElementById('statusFromDate').value;
+    var toDate = document.getElementById('statusToDate').value;
+    var coordFilter = document.getElementById('statusCoordFilter').value;
+
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+
+    if (!fromDate || !toDate) {
+      alert('Please select both From and To dates.');
+      return;
+    }
+    if (fromDate < DPR_START_ISO) {
+      alert('DPR started on ' + DPR_START_DISPLAY + '. From Date cannot be prior to ' + DPR_START_DISPLAY + '.');
+      document.getElementById('statusFromDate').value = DPR_START_ISO;
+      return;
+    }
+    if (todayISO >= DPR_START_ISO && toDate > todayISO) {
+      alert('To Date cannot be a future date. Restricted to today (' + formatDateDDMMYYYY(todayISO) + ').');
+      document.getElementById('statusToDate').value = todayISO;
+      return;
+    }
+    if (fromDate > toDate) {
+      alert('From Date cannot be later than To Date.');
+      return;
+    }
+
+    document.getElementById('statusLoading').style.display = 'block';
+    document.getElementById('statusResults').style.display = 'none';
+
+    callGasApi('getReportingStatusMatrix', {
+      fromIsoDate: fromDate,
+      toIsoDate: toDate,
+      coordinatorFilter: coordFilter,
+      enteredPin: sessionPin
+    })
+      .then(function(res) {
+        document.getElementById('statusLoading').style.display = 'none';
+        if (res.status === 'unauthorized') {
+          lockAllPinViews();
+          return;
+        }
+        renderStatusMatrix(res);
+      })
+      .catch(function(err) {
+        document.getElementById('statusLoading').style.display = 'none';
+        alert('Failed to load Reporting Status Matrix: ' + err.message);
+      });
+  }
+
+  function getStatusSvgIcon(st) {
+    if (st === 'ONTIME') {
+      return '<span class="status-icon-wrap" title="Reported On-Time (<= 7:00 PM)"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#198754"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    }
+    if (st === 'LATE') {
+      return '<span class="status-icon-wrap" title="Delayed Report (> 7:00 PM)"><svg width="16" height="16" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" fill="#f59f00" stroke="#b45309" stroke-width="1.2"/><rect x="7" y="10.5" width="10" height="3" rx="1" fill="#fff"/></svg></span>';
+    }
+    return '<span class="status-icon-wrap" title="Not Reported"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dc3545"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>';
+  }
+
+  function renderStatusMatrix(res) {
+    if (res.status !== 'authorized') {
+      if (res.status === 'error') alert('Error: ' + res.message);
+      return;
+    }
+
+    latestStatusMatrixData = res;
+    document.getElementById('statusResults').style.display = 'block';
+    document.getElementById('btnExportStatusPDF').style.display = 'inline-block';
+    document.getElementById('btnExportStatusCSV').style.display = 'inline-block';
+
+    var workingDates = res.workingDates || [];
+    var rows = res.rows || [];
+    var dailyTotals = res.dailyTotals || [];
+    var daysCount = workingDates.length;
+
+    var isPortrait = (daysCount <= 10);
+    var pdfModeLabel = isPortrait ? 'A4 Portrait (≤ 10 Days)' : 'A4 Landscape (> 10 Days)';
+    document.getElementById('statusPdfModeBadge').textContent = 'PDF Layout: ' + pdfModeLabel;
+    document.getElementById('btnExportStatusPDF').textContent = '🖨️ Export PDF (' + (isPortrait ? 'Portrait' : 'Landscape') + ')';
+
+    var coordText = (res.coordinatorFilter && res.coordinatorFilter !== 'ALL')
+      ? ' | Coordinator: ' + res.coordinatorFilter
+      : ' | All Coordinators (' + rows.length + ' Branches)';
+    document.getElementById('statusPrintSubHeader').textContent =
+      'ABH DPR Reporting Status Matrix: ' + formatDateDDMMYYYY(res.from) + ' to ' + formatDateDDMMYYYY(res.to) +
+      ' (' + daysCount + ' Working Days)' + coordText;
+
+    if (daysCount === 0) {
+      document.getElementById('statusKpiBar').innerHTML =
+        '<div class="kpi-card" style="width:100%;"><div class="num" style="color:#6c757d; font-size:15px;">No working days found in selected range (reporting begins on ' + DPR_START_DISPLAY + ').</div></div>';
+      document.getElementById('statusMatrixTable').innerHTML = '';
+      return;
+    }
+
+    var totalExpected = rows.length * daysCount;
+    var totalOnTime = 0;
+    var totalLate = 0;
+    var totalMissing = 0;
+
+    rows.forEach(function(r) {
+      totalOnTime += r.onTimeCount;
+      totalLate += r.lateCount;
+      totalMissing += r.missingCount;
+    });
+
+    var totalReported = totalOnTime + totalLate;
+    var overallPct = totalExpected > 0 ? Math.round((totalReported / totalExpected) * 100) : 0;
+
+    document.getElementById('statusKpiBar').innerHTML =
+      '<div class="kpi-card"><div>Working Days</div><div class="num">' + daysCount + '</div></div>' +
+      '<div class="kpi-card"><div>Branches Listed</div><div class="num">' + rows.length + '</div></div>' +
+      '<div class="kpi-card success"><div>On-Time Reports</div><div class="num">' + totalOnTime + '</div></div>' +
+      '<div class="kpi-card" style="border-color:#ffe082;"><div style="color:#b45309;">Delayed Reports</div><div class="num" style="color:#f59f00;">' + totalLate + '</div></div>' +
+      '<div class="kpi-card pending"><div>Not Reported</div><div class="num">' + totalMissing + '</div></div>' +
+      '<div class="kpi-card blue"><div>Compliance Rate</div><div class="num">' + overallPct + '%</div></div>';
+
+    var tblHTML = '<thead><tr><th>#</th><th>Branch Name</th>';
+    workingDates.forEach(function(wd) {
+      tblHTML += '<th title="' + wd.display + '">' + wd.short + '</th>';
+    });
+    tblHTML += '<th>Reported</th></tr></thead><tbody>';
+
+    tblHTML += '<tr class="total-row"><td>-</td><td>DAILY REPORTED TOTAL</td>';
+    dailyTotals.forEach(function(dt) {
+      tblHTML += '<td>' + dt.reported + '/' + rows.length + '</td>';
+    });
+    tblHTML += '<td>' + totalReported + '/' + totalExpected + ' (' + overallPct + '%)</td></tr>';
+
+    rows.forEach(function(r, idx) {
+      var ratioColor = (r.missingCount === 0) ? '#198754' : (r.reportedCount === 0 ? '#dc3545' : '#b45309');
+      tblHTML += '<tr data-branch="' + r.branch.toUpperCase() + '">' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td>' + r.branch + '</td>';
+
+      r.statuses.forEach(function(st) {
+        tblHTML += '<td>' + getStatusSvgIcon(st) + '</td>';
+      });
+
+      tblHTML += '<td style="font-weight:700; color:' + ratioColor + ';">' + r.reportedCount + '/' + daysCount + '</td></tr>';
+    });
+
+    tblHTML += '</tbody>';
+    document.getElementById('statusMatrixTable').innerHTML = tblHTML;
+    filterStatusMatrixTable();
+  }
+
+  function filterStatusMatrixTable() {
+    var queryEl = document.getElementById('statusBranchSearch');
+    if (!queryEl) return;
+    var query = queryEl.value.trim().toUpperCase();
+    var rows = document.querySelectorAll('#statusMatrixTable tbody tr:not(.total-row)');
+    rows.forEach(function(r) {
+      var bName = r.getAttribute('data-branch') || '';
+      r.style.display = (!query || bName.indexOf(query) > -1) ? '' : 'none';
+    });
+  }
+
+  function exportStatusMatrixPDF() {
+    if (!latestStatusMatrixData || !latestStatusMatrixData.workingDates || latestStatusMatrixData.workingDates.length === 0) {
+      alert('Please generate the Reporting Status Matrix before exporting to PDF.');
+      return;
+    }
+
+    var daysCount = latestStatusMatrixData.workingDates.length;
+    var orientation = (daysCount <= 10) ? 'portrait' : 'landscape';
+
+    var styleEl = document.getElementById('dynamicPrintStyle');
+    if (styleEl) {
+      styleEl.textContent = '@media print { @page { size: A4 ' + orientation + '; margin: 6mm 7mm; } }';
+    }
+
+    document.body.classList.add('printing-status-matrix');
+
+    function cleanupAfterPrint() {
+      document.body.classList.remove('printing-status-matrix');
+      if (styleEl) styleEl.textContent = '';
+    }
+
+    window.onafterprint = cleanupAfterPrint;
+    setTimeout(function() {
+      window.print();
+    }, 100);
+  }
+
+  function exportStatusMatrixCSV() {
+    if (!latestStatusMatrixData || !latestStatusMatrixData.workingDates || latestStatusMatrixData.workingDates.length === 0) {
+      alert('No matrix data available to export.');
+      return;
+    }
+
+    var workingDates = latestStatusMatrixData.workingDates;
+    var rows = latestStatusMatrixData.rows;
+    var daysCount = workingDates.length;
+
+    var headers = ['S.No.', 'Branch Name', 'RO Coordinator'];
+    workingDates.forEach(function(wd) {
+      headers.push(wd.display);
+    });
+    headers.push('Reported Days', 'Total Working Days');
+
+    var csvRows = [];
+    csvRows.push(headers.map(function(h) { return '"' + h + '"'; }).join(','));
+
+    rows.forEach(function(r, idx) {
+      var row = ['"' + (idx + 1) + '"', '"' + r.branch + '"', '"' + r.coordinator + '"'];
+      r.statuses.forEach(function(st) {
+        var label = (st === 'ONTIME') ? 'On-Time' : (st === 'LATE' ? 'Delayed' : 'Not Reported');
+        row.push('"' + label + '"');
+      });
+      row.push('"' + r.reportedCount + '"', '"' + daysCount + '"');
+      csvRows.push(row.join(','));
+    });
+
+    downloadCSV(
+      csvRows.join('\r\n'),
+      'ABH_DPR_Reporting_Status_' + latestStatusMatrixData.from + '_to_' + latestStatusMatrixData.to + '.csv'
+    );
+  }
+
+  // ==========================================
+  // EXECUTIVE SUMMARY FUNCTIONS
+  // ==========================================
+  function verifyPinAndLoad(e) {
+    e.preventDefault();
+    var enteredPin = document.getElementById('pinInput').value;
+    var btn = document.getElementById('unlockBtn');
+    btn.disabled = true;
+    btn.textContent = 'Verifying...';
+    document.getElementById('pinError').style.display = 'none';
+
+    var isoDate = document.getElementById('summaryDateInput').value;
+    var formattedDate = formatDateDDMMYYYY(isoDate);
+    currentSummaryDateFormatted = formattedDate;
+
+    callGasApi('getSummaryReport', { targetDate: formattedDate, enteredPin: enteredPin })
+      .then(function(data) {
+        btn.disabled = false;
+        btn.textContent = 'UNLOCK EXECUTIVE SUMMARY';
+        if (data.status === 'unauthorized') {
+          document.getElementById('pinError').style.display = 'block';
+          document.getElementById('pinInput').value = '';
+          document.getElementById('pinInput').focus();
+        } else {
+          sessionPin = enteredPin;
+          document.getElementById('pinInput').value = '';
+          document.getElementById('pinLockBox').style.display = 'none';
+          document.getElementById('summaryContent').style.display = 'block';
+          document.getElementById('mainContainer').classList.add('wide');
+          renderSummary(data);
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'UNLOCK EXECUTIVE SUMMARY';
+        alert('Error verifying PIN: ' + err.message);
+      });
+  }
+
+  function loadSummary() {
+    if (!sessionPin) return;
+    var isoDate = document.getElementById('summaryDateInput').value;
+    var formattedDate = formatDateDDMMYYYY(isoDate);
+    currentSummaryDateFormatted = formattedDate;
+
+    document.getElementById('kpiSubmitted').textContent = 'Loading...';
+    callGasApi('getSummaryReport', { targetDate: formattedDate, enteredPin: sessionPin })
+      .then(renderSummary)
+      .catch(function(err) {
+        alert('Error loading summary: ' + err.message);
+      });
+  }
+
+  function openCoordinatorPendencyModal() {
+    if (!sessionPin) {
+      alert('Please unlock Executive Summary first.');
+      return;
+    }
+    var isoDate = document.getElementById('summaryDateInput').value;
+    var formattedDate = formatDateDDMMYYYY(isoDate);
+
+    callGasApi('getCoordinatorPendencyReport', { targetDate: formattedDate, enteredPin: sessionPin })
+      .then(function(res) {
+        if (res.status === 'success') {
+          document.getElementById('coordPendencyTextarea').value = res.text;
+          document.getElementById('coordinatorPendencyModal').style.display = 'flex';
+        } else {
+          alert('Failed to generate coordinator pendency report.');
+        }
+      })
+      .catch(function(err) {
+        alert('Error: ' + err.message);
+      });
+  }
+
+  function closeCoordinatorPendencyModal() {
+    document.getElementById('coordinatorPendencyModal').style.display = 'none';
+  }
+
+  function copyCoordPendencyText() {
+    var ta = document.getElementById('coordPendencyTextarea');
+    ta.select();
+    navigator.clipboard.writeText(ta.value).then(function() {
+      alert('Coordinator-wise pendency report copied to clipboard!');
+    });
+  }
+
+  function buildRankList(items) {
+    if (!items || items.length === 0) return '<div style="font-size:12px;color:#adb5bd;">No data</div>';
+    var out = '';
+    items.forEach(function(x, i) {
+      out += '<div class="rank-item"><span><b>#' + (i + 1) + '</b> ' + x.branch + '</span><b>' + x.val + '</b></div>';
+    });
+    return out;
+  }
+
+  function renderZeroPills(list) {
+    if (!list || list.length === 0) return '<span style="font-size:11px;color:#198754;font-weight:600;">None (100% active)</span>';
+    var out = '';
+    list.forEach(function(b) {
+      out += '<span class="zero-pill">' + b + '</span>';
+    });
+    return out;
+  }
+
+  function renderSummary(data) {
+    if (data.status === 'unauthorized') {
+      lockAllPinViews();
+      return;
+    }
+    latestSummaryData = data;
+    var totalBranches = data.totalBranches || BRANCHES.length;
+    document.getElementById('kpiSubmitted').textContent = data.submittedCount + ' / ' + totalBranches;
+    document.getElementById('kpiPending').textContent = data.pendingCount;
+    document.getElementById('kpiOnTime').textContent = data.onTimeCount || 0;
+    document.getElementById('kpiLate').textContent = data.lateCount || 0;
+    document.getElementById('branchTableHeading').textContent =
+      '2. Branch-Wise Detailed Progress (' + totalBranches + ' Branches)';
+    latestPendingBranches = data.pendingBranches;
+
+    var t = data.totals;
+    var sub = data.submittedCount;
+
+    var execHTML = '<tr><th>Category</th><th>Main Metric</th><th>Sub-Metric 1</th><th>Sub-Metric 2</th></tr>' +
+      '<tr><td><b>1. Saving A/c</b></td><td>Total Opened: <b>' + t[0] + '</b></td><td>Cent Queen: <b>' + t[1] + '</b></td><td>Through Tab: <b>' + t[2] + '</b></td></tr>' +
+      '<tr><td><b>2. Current A/c (CD)</b></td><td>Total Opened: <b>' + t[3] + '</b></td><td>Cent Vyavsay: <b>' + t[4] + '</b></td><td>-</td></tr>' +
+      '<tr><td><b>3. PMJJBY Registered</b></td><td>Total Registered: <b>' + t[5] + '</b></td><td>-</td><td>-</td></tr>' +
+      '<tr><td><b>4. PMSBY Registered</b></td><td>Total Registered: <b>' + t[6] + '</b></td><td>-</td><td>-</td></tr>' +
+      '<tr><td><b>5. PPF A/c Opened</b></td><td>Total Opened: <b>' + t[7] + '</b></td><td>-</td><td>-</td></tr>' +
+      '<tr><td><b>6. Sukanya A/c Opened</b></td><td>Total Opened: <b>' + t[8] + '</b></td><td>-</td><td>-</td></tr>' +
+      '<tr><td><b>7. Cent eeZ Registered</b></td><td>Total Registered: <b>' + t[9] + '</b></td><td>-</td><td>-</td></tr>';
+    document.getElementById('execSummaryTable').innerHTML = execHTML;
+
+    var top = data.topPerformers || { sb: [], pmjjby: [], pmsby: [], centeez: [] };
+    var zero = data.zeroBusiness || { sb: [], cd: [], pmjjby: [], pmsby: [], ppf: [], sukanya: [], centeez: [] };
+
+    document.getElementById('leaderboardGrid').innerHTML = 
+      '<div class="widget-box"><div class="widget-title"><span>🏆 Top 5: Saving A/c</span><span style="font-size:11px;">Number</span></div>' + buildRankList(top.sb) + '</div>' +
+      '<div class="widget-box"><div class="widget-title"><span>🏆 Top 5: PMJJBY</span><span style="font-size:11px;">Number</span></div>' + buildRankList(top.pmjjby) + '</div>' +
+      '<div class="widget-box"><div class="widget-title"><span>🏆 Top 5: PMSBY</span><span style="font-size:11px;">Number</span></div>' + buildRankList(top.pmsby) + '</div>' +
+      '<div class="widget-box"><div class="widget-title"><span>🏆 Top 5: Cent eeZ</span><span style="font-size:11px;">Number</span></div>' + buildRankList(top.centeez) + '</div>' +
+      '<div class="widget-box" style="border-left: 4px solid #dc3545; grid-column: 1 / -1;">' +
+        '<div class="widget-title" style="color:#dc3545; border-bottom: 1px dashed #dee2e6; padding-bottom: 6px;">' +
+          '<span>⚠️ Zero Business Alert Today (Reported Branches with NIL Performance)</span>' +
+          '<span style="font-size:11px; font-weight:600; color:#6c757d;">Total Active: ' + sub + ' Branches</span>' +
+        '</div>' +
+        '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding-top: 8px;">' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>1. Zero Saving A/c (' + (zero.sb||[]).length + '):</b></div><div>' + renderZeroPills(zero.sb) + '</div></div>' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>2. Zero CD A/c (' + (zero.cd||[]).length + '):</b></div><div>' + renderZeroPills(zero.cd) + '</div></div>' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>3. Zero PMJJBY (' + (zero.pmjjby||[]).length + '):</b></div><div>' + renderZeroPills(zero.pmjjby) + '</div></div>' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>4. Zero PMSBY (' + (zero.pmsby||[]).length + '):</b></div><div>' + renderZeroPills(zero.pmsby) + '</div></div>' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>5. Zero PPF A/c (' + (zero.ppf||[]).length + '):</b></div><div>' + renderZeroPills(zero.ppf) + '</div></div>' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>6. Zero Sukanya A/c (' + (zero.sukanya||[]).length + '):</b></div><div>' + renderZeroPills(zero.sukanya) + '</div></div>' +
+          '<div><div style="font-size:12px; margin-bottom:3px; color:#495057;"><b>7. Zero Cent eeZ (' + (zero.centeez||[]).length + '):</b></div><div>' + renderZeroPills(zero.centeez) + '</div></div>' +
+        '</div>' +
+      '</div>';
+
+    renderBranchTableRows();
+  }
+
+  function renderBranchTableRows() {
+    if (!latestSummaryData) return;
+    var data = latestSummaryData;
+    var t = data.totals;
+    var sub = data.submittedCount;
+    var totalBranches = data.totalBranches || BRANCHES.length;
+
+    var mainIndices = [0, 3, 5, 6, 7, 8, 9];
+
+    var branchHTML = '<thead><tr>' +
+      '<th onclick="sortTable(-1)">Branch Name</th>' +
+      '<th onclick="sortTable(-2)">Status / Timing</th>' +
+      '<th class="col-main-biz" onclick="sortTable(0)">1. SB Total</th>' +
+      '<th class="col-sub-biz" onclick="sortTable(1)">2. Cent Queen</th>' +
+      '<th class="col-sub-biz" onclick="sortTable(2)">3. Tab</th>' +
+      '<th class="col-main-biz" onclick="sortTable(3)">4. CD Total</th>' +
+      '<th class="col-sub-biz" onclick="sortTable(4)">5. Cent Vyavsay</th>' +
+      '<th class="col-main-biz" onclick="sortTable(5)">6. PMJJBY</th>' +
+      '<th class="col-main-biz" onclick="sortTable(6)">7. PMSBY</th>' +
+      '<th class="col-main-biz" onclick="sortTable(7)">8. PPF A/c</th>' +
+      '<th class="col-main-biz" onclick="sortTable(8)">9. Sukanya A/c</th>' +
+      '<th class="col-main-biz" onclick="sortTable(9)">10. Cent eeZ</th>' +
+      '</tr></thead><tbody>' +
+      '<tr class="total-row"><td>SIWAN REGION TOTAL</td><td>' + sub + '/' + totalBranches + '</td>';
+
+    t.forEach(function(v, idx) {
+      var isMain = mainIndices.indexOf(idx) > -1;
+      var cClass = isMain ? 'col-main-biz' : 'col-sub-biz';
+      branchHTML += '<td class="' + cClass + '">' + v + '</td>';
+    });
+    branchHTML += '</tr>';
+
+    data.rows.forEach(function(r) {
+      var cls = r.submitted ? '' : 'class="pending-row"';
+      var statusBadge = '⏳ Pending';
+      if (r.submitted) {
+        statusBadge = r.timing === 'Late (>07:00 PM)' 
+          ? '<span style="color:#fd7e14;font-weight:700;">⏱️ Late</span>'
+          : '<span style="color:#198754;font-weight:700;">✅ On-Time</span>';
+      }
+
+      branchHTML += '<tr ' + cls + ' data-branch="' + r.branch.toUpperCase() + '">' +
+        '<td>' + r.branch + '</td>' +
+        '<td style="text-align:center;">' + statusBadge + '</td>';
+
+      r.metrics.forEach(function(m, idx) {
+        var isMain = mainIndices.indexOf(idx) > -1;
+        var cClass = isMain ? 'col-main-biz' : 'col-sub-biz';
+        branchHTML += '<td class="' + cClass + '">' + m + '</td>';
+      });
+      branchHTML += '</tr>';
+    });
+
+    branchHTML += '</tbody>';
+    document.getElementById('branchTable').innerHTML = branchHTML;
+    applyColumnVisibility();
+    filterBranchTable();
+  }
+
+  function sortTable(colIdx) {
+    if (!latestSummaryData) return;
+    if (currentSortCol === colIdx) {
+      currentSortAsc = !currentSortAsc;
+    } else {
+      currentSortCol = colIdx;
+      currentSortAsc = false;
+    }
+
+    latestSummaryData.rows.sort(function(a, b) {
+      var vA, vB;
+      if (colIdx === -1) {
+        vA = a.branch; vB = b.branch;
+        return currentSortAsc ? vA.localeCompare(vB) : vB.localeCompare(a.branch);
+      } else if (colIdx === -2) {
+        vA = a.submitted ? (a.timing === 'Late (>07:00 PM)' ? 1 : 2) : 0;
+        vB = b.submitted ? (b.timing === 'Late (>07:00 PM)' ? 1 : 2) : 0;
+      } else {
+        vA = a.metrics[colIdx] || 0;
+        vB = b.metrics[colIdx] || 0;
+      }
+      return currentSortAsc ? (vA - vB) : (vB - vA);
+    });
+
+    renderBranchTableRows();
+  }
+
+  function filterBranchTable() {
+    var query = document.getElementById('tableSearchInput').value.trim().toUpperCase();
+    var rows = document.querySelectorAll('#branchTable tbody tr:not(.total-row)');
+    rows.forEach(function(r) {
+      var bName = r.getAttribute('data-branch') || '';
+      r.style.display = (!query || bName.indexOf(query) > -1) ? '' : 'none';
+    });
+  }
+
+  function toggleColumns(view) {
+    currentColumnView = view;
+    applyColumnVisibility();
+  }
+
+  function applyColumnVisibility() {
+    var mainBizCols = document.querySelectorAll('.col-main-biz');
+    var subBizCols = document.querySelectorAll('.col-sub-biz');
+
+    if (currentColumnView === 'biz') {
+      mainBizCols.forEach(function(c) { c.style.display = ''; });
+      subBizCols.forEach(function(c) { c.style.display = 'none'; });
+    } else if (currentColumnView === 'sub') {
+      mainBizCols.forEach(function(c) { c.style.display = 'none'; });
+      subBizCols.forEach(function(c) { c.style.display = ''; });
+    } else {
+      mainBizCols.forEach(function(c) { c.style.display = ''; });
+      subBizCols.forEach(function(c) { c.style.display = ''; });
+    }
+  }
+
+  function copyBossSummaryText() {
+    if (!latestSummaryData) return;
+    var t = latestSummaryData.totals;
+    var sub = latestSummaryData.submittedCount;
+    var totalBranches = latestSummaryData.totalBranches || BRANCHES.length;
+
+    var msg = '📊 *SIWAN REGION - EXECUTIVE SUMMARY (ABH DPR)*\n' +
+      '📅 *Date:* ' + currentSummaryDateFormatted + '\n' +
+      '🏦 *Branches Reported:* ' + sub + ' / ' + totalBranches + ' (On-Time: ' + latestSummaryData.onTimeCount + ' | Late: ' + latestSummaryData.lateCount + ')\n' +
+      '────────────────────\n' +
+      '*1. Saving A/c Total:* ' + t[0] + ' (Cent Queen: ' + t[1] + ' | Tab: ' + t[2] + ')\n' +
+      '*2. CD A/c Total:* ' + t[3] + ' (Cent Vyavsay: ' + t[4] + ')\n' +
+      '*3. PMJJBY Registered:* ' + t[5] + '\n' +
+      '*4. PMSBY Registered:* ' + t[6] + '\n' +
+      '*5. PPF A/c Opened:* ' + t[7] + '\n' +
+      '*6. Sukanya A/c Opened:* ' + t[8] + '\n' +
+      '*7. Cent eeZ Registered:* ' + t[9] + '\n' +
+      '────────────────────';
+
+    navigator.clipboard.writeText(msg).then(function() {
+      alert('Executive Summary copied to clipboard!');
+    });
+  }
+
+  function copyPendingList() {
+    var totalBranches = (latestSummaryData && latestSummaryData.totalBranches) ? latestSummaryData.totalBranches : BRANCHES.length;
+    if (latestPendingBranches.length === 0) {
+      alert('All ' + totalBranches + ' branches have submitted their ABH reports for ' + currentSummaryDateFormatted + '!');
+      return;
+    }
+    var msg = '⚠️ *ASSISTANT BRANCH HEAD DPR REMINDER (' + currentSummaryDateFormatted + ')*\n' +
+      'Following *' + latestPendingBranches.length + ' Branches* have not yet submitted today\'s ABH DPR. Please submit urgently:\n\n' +
+      latestPendingBranches.map(function(b, i) { return (i + 1) + '. ' + b; }).join('\n');
+    navigator.clipboard.writeText(msg).then(function() {
+      alert('Pending branches list copied!');
+    });
+  }
+
+  function downloadCSV(csvContent, fileName) {
+    var blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+    var link = document.createElement("a");
+    var url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", fileName);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function exportSummaryCSV() {
+    if (!latestSummaryData) {
+      alert('Please unlock and load the summary before exporting.');
+      return;
+    }
+    var totalBranches = latestSummaryData.totalBranches || BRANCHES.length;
+    var headers = [
+      "Branch Name", "Status", "Submission Timing",
+      "1. Saving A/c Total", "2. Cent Queen", "3. Through Tab",
+      "4. CD A/c Total", "5. Cent Vyavsay",
+      "6. PMJJBY Registered", "7. PMSBY Registered",
+      "8. PPF A/c Opened", "9. Sukanya A/c Opened",
+      "10. Cent eeZ Registered"
+    ];
+
+    var csvRows = [];
+    csvRows.push(headers.map(function(h) { return '"' + h + '"'; }).join(','));
+
+    var sub = latestSummaryData.submittedCount;
+
+    var totalRow = [
+      '"SIWAN REGION TOTAL"',
+      '"' + sub + '/' + totalBranches + ' Submitted"', '"-"'
+    ];
+    latestSummaryData.totals.forEach(function(v) { totalRow.push('"' + v + '"'); });
+    csvRows.push(totalRow.join(','));
+
+    latestSummaryData.rows.forEach(function(r) {
+      var status = r.submitted ? "Submitted" : "Pending";
+      var timing = r.timing || '-';
+      var row = ['"' + r.branch + '"', '"' + status + '"', '"' + timing + '"'];
+      r.metrics.forEach(function(m) { row.push('"' + m + '"'); });
+      csvRows.push(row.join(','));
+    });
+
+    var safeDate = currentSummaryDateFormatted.replace(/\//g, '-');
+    downloadCSV(csvRows.join('\r\n'), 'ABH_DPR_Executive_Summary_' + safeDate + '.csv');
+  }
+
+  // ==========================================
+  // INDIVIDUAL BRANCH REPORT FUNCTIONS
+  // ==========================================
+  function fetchIndividualReport() {
+    var branch = document.getElementById('indBranchSelect').value;
+    var fromDate = document.getElementById('indFromDate').value;
+    var toDate = document.getElementById('indToDate').value;
+
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+
+    if (!branch) {
+      alert('Please select a branch.');
+      document.getElementById('indBranchSelect').focus();
+      return;
+    }
+    if (!fromDate || !toDate) {
+      alert('Please select both From and To dates.');
+      return;
+    }
+    if (fromDate < DPR_START_ISO) {
+      alert('DPR started on ' + DPR_START_DISPLAY + '. From Date cannot be prior to ' + DPR_START_DISPLAY + '.');
+      document.getElementById('indFromDate').value = DPR_START_ISO;
+      return;
+    }
+    if (todayISO >= DPR_START_ISO && toDate > todayISO) {
+      alert('To Date cannot be a future date. It has been restricted to today (' + formatDateDDMMYYYY(todayISO) + ').');
+      document.getElementById('indToDate').value = todayISO;
+      return;
+    }
+    if (fromDate > toDate) {
+      alert('From Date cannot be later than To Date.');
+      return;
+    }
+
+    document.getElementById('indLoading').style.display = 'block';
+    document.getElementById('indResults').style.display = 'none';
+
+    callGasApi('getIndividualReport', {
+      branchName: branch,
+      fromIsoDate: fromDate,
+      toIsoDate: toDate
+    })
+      .then(renderIndividualReport)
+      .catch(function(err) {
+        document.getElementById('indLoading').style.display = 'none';
+        alert('Failed to fetch individual report: ' + err.message);
+      });
+  }
+
+  function renderIndividualReport(res) {
+    document.getElementById('indLoading').style.display = 'none';
+    if (res.status !== 'success') {
+      alert('Error: ' + res.message);
+      return;
+    }
+
+    latestIndividualData = res;
+    document.getElementById('indResults').style.display = 'block';
+    document.getElementById('btnExportIndCSV').style.display = 'inline-block';
+
+    document.getElementById('indTableHeading').textContent = 
+      '5. Day-Wise Detailed Records: ' + res.branch + ' (' + formatDateDDMMYYYY(res.from) + ' to ' + formatDateDDMMYYYY(res.to) + ')';
+
+    if (res.totalWorkingDays === 0) {
+      document.getElementById('indKpiBar').innerHTML = 
+        '<div class="kpi-card" style="width:100%;"><div class="num" style="color:#6c757d; font-size:15px;">No working days found in selected range (reporting begins on ' + DPR_START_DISPLAY + ').</div></div>';
+      document.getElementById('indTargetContainer').innerHTML = '';
+      document.getElementById('indConsolidatedCards').innerHTML = '';
+      document.getElementById('indTrendBox').innerHTML = '';
+      document.getElementById('indTable').innerHTML = '';
+      return;
+    }
+
+    var t = res.totals;
+    var reportedDays = res.submittedDays;
+    var totalDays = res.totalWorkingDays;
+    var complianceRate = Math.round((reportedDays / totalDays) * 100) || 0;
+    
+    document.getElementById('indKpiBar').innerHTML = 
+      '<div class="kpi-card"><div>Total Working Days</div><div class="num">' + totalDays + '</div></div>' +
+      '<div class="kpi-card success"><div>Days Submitted</div><div class="num">' + reportedDays + '</div></div>' +
+      '<div class="kpi-card ' + (res.missingDays > 0 ? 'pending' : '') + '"><div>Days Missing</div><div class="num">' + res.missingDays + '</div></div>' +
+      '<div class="kpi-card"><div>Submission Rate</div><div class="num">' + complianceRate + '%</div></div>';
+
+    var tg = res.targets || { sb: 50, pmjjby: 30, pmsby: 50, centeez: 40 };
+    var pct = function(ach, tar) { return Math.min(Math.round((ach / (tar || 1)) * 100), 100); };
+    
+    document.getElementById('indTargetContainer').innerHTML = 
+      '<div class="target-card"><div class="target-header"><span>Saving Accounts (SB)</span><span>Achieved: <b>' + t[0] + '</b> / Target: ' + tg.sb + ' (' + Math.round((t[0]/tg.sb)*100) + '%)</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct(t[0], tg.sb) + '%;"></div></div></div>' +
+      '<div class="target-card"><div class="target-header"><span>PMJJBY Registrations</span><span>Achieved: <b>' + t[5] + '</b> / Target: ' + tg.pmjjby + ' (' + Math.round((t[5]/tg.pmjjby)*100) + '%)</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct(t[5], tg.pmjjby) + '%;"></div></div></div>' +
+      '<div class="target-card"><div class="target-header"><span>PMSBY Registrations</span><span>Achieved: <b>' + t[6] + '</b> / Target: ' + tg.pmsby + ' (' + Math.round((t[6]/tg.pmsby)*100) + '%)</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct(t[6], tg.pmsby) + '%;"></div></div></div>' +
+      '<div class="target-card"><div class="target-header"><span>Cent eeZ Registrations</span><span>Achieved: <b>' + t[9] + '</b> / Target: ' + tg.centeez + ' (' + Math.round((t[9]/tg.centeez)*100) + '%)</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct(t[9], tg.centeez) + '%;"></div></div></div>';
+
+    document.getElementById('indConsolidatedCards').innerHTML = 
+      '<div class="perf-card"><div><div class="title">1. Saving Accounts</div><div class="main-val">' + t[0] + ' <span style="font-size:12px;font-weight:500;color:#6c757d;">Total</span></div></div><div class="sub-items"><span class="perf-pill">Cent Queen: <b>' + t[1] + '</b></span><span class="perf-pill">Through Tab: <b>' + t[2] + '</b></span></div></div>' +
+      '<div class="perf-card"><div><div class="title">2. Current Accounts (CD)</div><div class="main-val">' + t[3] + ' <span style="font-size:12px;font-weight:500;color:#6c757d;">Total</span></div></div><div class="sub-items"><span class="perf-pill">Cent Vyavsay: <b>' + t[4] + '</b></span></div></div>' +
+      '<div class="perf-card"><div><div class="title">3. PMJJBY Registered</div><div class="main-val">' + t[5] + '</div></div><div class="sub-items"><span class="perf-pill">Total Policies</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">4. PMSBY Registered</div><div class="main-val">' + t[6] + '</div></div><div class="sub-items"><span class="perf-pill">Total Policies</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">5. PPF A/c Opened</div><div class="main-val">' + t[7] + '</div></div><div class="sub-items"><span class="perf-pill">Total Accounts</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">6. Sukanya A/c Opened</div><div class="main-val">' + t[8] + '</div></div><div class="sub-items"><span class="perf-pill">Total Accounts</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">7. Cent eeZ Registered</div><div class="main-val">' + t[9] + '</div></div><div class="sub-items"><span class="perf-pill">Total Registrations</span></div></div>';
+
+    renderTrendChart();
+
+    var tableHTML = '<thead><tr>' +
+      '<th>Date</th><th>Status</th>' +
+      '<th>1. SB Total</th><th>2. Cent Queen</th><th>3. Through Tab</th>' +
+      '<th>4. CD Total</th><th>5. Cent Vyavsay</th>' +
+      '<th>6. PMJJBY</th><th>7. PMSBY</th>' +
+      '<th>8. PPF A/c</th><th>9. Sukanya A/c</th>' +
+      '<th>10. Cent eeZ</th>' +
+      '</tr></thead><tbody>';
+
+    res.rows.forEach(function(r) {
+      var isMissing = !r.submitted;
+      var rowClass = isMissing ? 'class="missing-row"' : '';
+      var statusBadge = isMissing 
+        ? '<span class="badge-missing">No Report</span>' 
+        : '<span style="color:#146c43; font-weight:700;">✅ Submitted</span>';
+
+      tableHTML += '<tr ' + rowClass + '><td><b>' + r.date + '</b></td><td style="text-align:center;">' + statusBadge + '</td>';
+
+      r.metrics.forEach(function(m) {
+        if (isMissing) {
+          tableHTML += '<td><span class="red-zero">0</span></td>';
+        } else {
+          tableHTML += '<td>' + m + '</td>';
+        }
+      });
+
+      tableHTML += '</tr>';
+    });
+
+    tableHTML += '</tbody>';
+    document.getElementById('indTable').innerHTML = tableHTML;
+  }
+
+  function switchTrendMetric(btnEl, metricIdx, metricName) {
+    currentTrendMetric = { idx: metricIdx, name: metricName };
+    var buttons = document.querySelectorAll('#trendFilterBar .trend-btn');
+    buttons.forEach(function(b) { b.classList.remove('active'); });
+    if (btnEl) btnEl.classList.add('active');
+    renderTrendChart();
+  }
+
+  function renderTrendChart() {
+    if (!latestIndividualData || !latestIndividualData.rows) return;
+
+    var m = currentTrendMetric;
+    var recentRows = latestIndividualData.rows.slice(-7);
+    var mIdx = m.idx;
+
+    var total7Day = 0;
+    recentRows.forEach(function(r) {
+      if (r.submitted) {
+        total7Day += Number(r.metrics[mIdx]) || 0;
+      }
+    });
+
+    document.getElementById('trendSectionTitle').textContent = '4. Activity Trend: ' + m.name + ' (Last 7 Working Days)';
+    document.getElementById('trendTotalBadge').textContent = '7-Day Total: ' + total7Day.toLocaleString('en-IN');
+
+    var maxVal = 1;
+    recentRows.forEach(function(r) {
+      if (r.submitted) {
+        var v = Number(r.metrics[mIdx]) || 0;
+        if (v > maxVal) maxVal = v;
+      }
+    });
+
+    var chartHTML = '';
+    recentRows.forEach(function(r) {
+      var isSubmitted = r.submitted;
+      var rawVal = isSubmitted ? (Number(r.metrics[mIdx]) || 0) : 0;
+      
+      var displayVal = !isSubmitted 
+        ? '<span style="color:#dc3545;font-size:10.5px;">No Report</span>' 
+        : rawVal.toLocaleString('en-IN');
+
+      var barHeightPx = isSubmitted ? Math.max(Math.round((rawVal / maxVal) * 58), 6) : 6;
+      var barClass = isSubmitted ? 'trend-bar-fill' : 'trend-bar-fill missing';
+
+      chartHTML += '<div class="trend-card-col">' +
+        '<div class="trend-val-badge ' + (isSubmitted ? '' : 'missing') + '">' + displayVal + '</div>' +
+        '<div class="trend-bar-wrapper"><div class="' + barClass + '" style="height:' + barHeightPx + 'px;"></div></div>' +
+        '<div class="trend-date-label">' + r.date.slice(0, 5) + '</div>' +
+        '</div>';
+    });
+    document.getElementById('indTrendBox').innerHTML = chartHTML;
+  }
+
+  function exportIndividualCSV() {
+    if (!latestIndividualData || latestIndividualData.rows.length === 0) {
+      alert('No data available to export.');
+      return;
+    }
+    var headers = [
+      "Date", "Submission Status",
+      "1. SB Total", "2. Cent Queen", "3. Through Tab",
+      "4. CD Total", "5. Cent Vyavsay",
+      "6. PMJJBY Registered", "7. PMSBY Registered",
+      "8. PPF A/c Opened", "9. Sukanya A/c Opened",
+      "10. Cent eeZ Registered"
+    ];
+
+    var csvRows = [];
+    csvRows.push(headers.map(function(h) { return '"' + h + '"'; }).join(','));
+
+    latestIndividualData.rows.forEach(function(r) {
+      var statusText = r.submitted ? "Submitted" : "No Report";
+      var row = ['"' + r.date + '"', '"' + statusText + '"'];
+      r.metrics.forEach(function(m) { row.push('"' + m + '"'); });
+      csvRows.push(row.join(','));
+    });
+
+    downloadCSV(csvRows.join('\r\n'), latestIndividualData.branch + '_ABH_Performance_' + latestIndividualData.from + '_to_' + latestIndividualData.to + '.csv');
+  }
+
+  // ==========================================
+  // COORDINATOR-WISE REPORT FUNCTIONS
+  // ==========================================
+  function fetchCoordinatorReport() {
+    var coord = document.getElementById('coordSelect').value;
+    var fromDate = document.getElementById('coordFromDate').value;
+    var toDate = document.getElementById('coordToDate').value;
+
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+
+    if (!coord) {
+      alert('Please select an RO Coordinator.');
+      document.getElementById('coordSelect').focus();
+      return;
+    }
+    if (!fromDate || !toDate) {
+      alert('Please select both From and To dates.');
+      return;
+    }
+    if (fromDate < DPR_START_ISO) {
+      alert('DPR started on ' + DPR_START_DISPLAY + '. From Date cannot be prior to ' + DPR_START_DISPLAY + '.');
+      document.getElementById('coordFromDate').value = DPR_START_ISO;
+      return;
+    }
+    if (todayISO >= DPR_START_ISO && toDate > todayISO) {
+      alert('To Date cannot be a future date. It has been restricted to today (' + formatDateDDMMYYYY(todayISO) + ').');
+      document.getElementById('coordToDate').value = todayISO;
+      return;
+    }
+    if (fromDate > toDate) {
+      alert('From Date cannot be later than To Date.');
+      return;
+    }
+
+    document.getElementById('coordLoading').style.display = 'block';
+    document.getElementById('coordResults').style.display = 'none';
+
+    callGasApi('getCoordinatorReport', {
+      coordinatorName: coord,
+      fromIsoDate: fromDate,
+      toIsoDate: toDate
+    })
+      .then(renderCoordinatorReport)
+      .catch(function(err) {
+        document.getElementById('coordLoading').style.display = 'none';
+        alert('Failed to fetch coordinator report: ' + err.message);
+      });
+  }
+
+  function renderCoordinatorReport(res) {
+    document.getElementById('coordLoading').style.display = 'none';
+    if (res.status !== 'success') {
+      alert('Error: ' + res.message);
+      return;
+    }
+
+    latestCoordinatorData = res;
+    document.getElementById('coordResults').style.display = 'block';
+    document.getElementById('btnExportCoordCSV').style.display = 'inline-block';
+
+    var assignedList = res.assignedBranches || [];
+    document.getElementById('coordBreakdownHeading').textContent =
+      '2. Branch-Wise Cluster Summary (' + res.coordinator + ' - ' + assignedList.length + ' Branches)';
+    document.getElementById('coordTableHeading').textContent =
+      '5. Date-Wise Detailed Records: ' + res.coordinator + ' (' + formatDateDDMMYYYY(res.from) + ' to ' + formatDateDDMMYYYY(res.to) + ')';
+
+    var branchFilterSel = document.getElementById('coordTableBranchFilter');
+    branchFilterSel.innerHTML = '<option value="ALL">All Assigned Branches (' + assignedList.length + ')</option>';
+    assignedList.forEach(function(b) {
+      var opt = document.createElement('option');
+      opt.value = b;
+      opt.textContent = b;
+      branchFilterSel.appendChild(opt);
+    });
+    document.getElementById('coordTableStatusFilter').value = 'ALL';
+
+    if (res.totalWorkingDays === 0) {
+      document.getElementById('coordKpiBar').innerHTML =
+        '<div class="kpi-card" style="width:100%;"><div class="num" style="color:#6c757d; font-size:15px;">No working days found in selected range (reporting begins on ' + DPR_START_DISPLAY + ').</div></div>';
+      document.getElementById('coordBranchBreakdownTable').innerHTML = '';
+      document.getElementById('coordConsolidatedCards').innerHTML = '';
+      document.getElementById('coordTrendBox').innerHTML = '';
+      document.getElementById('coordTable').innerHTML = '';
+      return;
+    }
+
+    var expected = res.expectedReports || (res.totalWorkingDays * assignedList.length);
+    var submitted = res.submittedReports || 0;
+    var missing = res.missingReports || 0;
+    var complianceRate = expected > 0 ? Math.round((submitted / expected) * 100) : 0;
+
+    document.getElementById('coordKpiBar').innerHTML =
+      '<div class="kpi-card"><div>Assigned Branches</div><div class="num">' + assignedList.length + '</div></div>' +
+      '<div class="kpi-card blue"><div>Expected Reports</div><div class="num">' + expected + '</div></div>' +
+      '<div class="kpi-card success"><div>Reports Submitted</div><div class="num">' + submitted + '</div></div>' +
+      '<div class="kpi-card ' + (missing > 0 ? 'pending' : '') + '"><div>Reports Missing</div><div class="num">' + missing + '</div></div>' +
+      '<div class="kpi-card"><div>Cluster Compliance</div><div class="num">' + complianceRate + '%</div></div>';
+
+    var t = res.totals;
+    var bdHTML = '<thead><tr>' +
+      '<th>Branch Name</th><th>Days Reported</th>' +
+      '<th>1. SB Total</th><th>2. Cent Queen</th><th>3. Through Tab</th>' +
+      '<th>4. CD Total</th><th>5. Cent Vyavsay</th>' +
+      '<th>6. PMJJBY</th><th>7. PMSBY</th>' +
+      '<th>8. PPF A/c</th><th>9. Sukanya A/c</th>' +
+      '<th>10. Cent eeZ</th>' +
+      '</tr></thead><tbody>' +
+      '<tr class="total-row"><td>CLUSTER TOTAL (' + assignedList.length + ' Branches)</td><td style="text-align:center;">' + submitted + ' / ' + expected + '</td>';
+
+    t.forEach(function(val) {
+      bdHTML += '<td>' + val + '</td>';
+    });
+    bdHTML += '</tr>';
+
+    (res.branchBreakdown || []).forEach(function(bRow) {
+      var daysText = bRow.submittedDays + ' / ' + res.totalWorkingDays;
+      var badgeColor = (bRow.missingDays === 0) ? '#198754' : (bRow.submittedDays === 0 ? '#dc3545' : '#fd7e14');
+      bdHTML += '<tr>' +
+        '<td>' + bRow.branch + '</td>' +
+        '<td style="text-align:center; font-weight:700; color:' + badgeColor + ';">' + daysText + '</td>';
+      bRow.totals.forEach(function(m) {
+        bdHTML += '<td>' + m + '</td>';
+      });
+      bdHTML += '</tr>';
+    });
+    bdHTML += '</tbody>';
+    document.getElementById('coordBranchBreakdownTable').innerHTML = bdHTML;
+
+    document.getElementById('coordConsolidatedCards').innerHTML =
+      '<div class="perf-card"><div><div class="title">1. Saving Accounts</div><div class="main-val">' + t[0] + ' <span style="font-size:12px;font-weight:500;color:#6c757d;">Total</span></div></div><div class="sub-items"><span class="perf-pill">Cent Queen: <b>' + t[1] + '</b></span><span class="perf-pill">Through Tab: <b>' + t[2] + '</b></span></div></div>' +
+      '<div class="perf-card"><div><div class="title">2. Current Accounts (CD)</div><div class="main-val">' + t[3] + ' <span style="font-size:12px;font-weight:500;color:#6c757d;">Total</span></div></div><div class="sub-items"><span class="perf-pill">Cent Vyavsay: <b>' + t[4] + '</b></span></div></div>' +
+      '<div class="perf-card"><div><div class="title">3. PMJJBY Registered</div><div class="main-val">' + t[5] + '</div></div><div class="sub-items"><span class="perf-pill">Total Policies</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">4. PMSBY Registered</div><div class="main-val">' + t[6] + '</div></div><div class="sub-items"><span class="perf-pill">Total Policies</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">5. PPF A/c Opened</div><div class="main-val">' + t[7] + '</div></div><div class="sub-items"><span class="perf-pill">Total Accounts</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">6. Sukanya A/c Opened</div><div class="main-val">' + t[8] + '</div></div><div class="sub-items"><span class="perf-pill">Total Accounts</span></div></div>' +
+      '<div class="perf-card"><div><div class="title">7. Cent eeZ Registered</div><div class="main-val">' + t[9] + '</div></div><div class="sub-items"><span class="perf-pill">Total Registrations</span></div></div>';
+
+    renderCoordTrendChart();
+    renderCoordDetailTableRows();
+  }
+
+  function switchCoordTrendMetric(btnEl, metricIdx, metricName) {
+    currentCoordTrendMetric = { idx: metricIdx, name: metricName };
+    var buttons = document.querySelectorAll('#coordTrendFilterBar .trend-btn');
+    buttons.forEach(function(b) { b.classList.remove('active'); });
+    if (btnEl) btnEl.classList.add('active');
+    renderCoordTrendChart();
+  }
+
+  function renderCoordTrendChart() {
+    if (!latestCoordinatorData || !latestCoordinatorData.dailyTrendRows) return;
+
+    var m = currentCoordTrendMetric;
+    var recentRows = latestCoordinatorData.dailyTrendRows.slice(-7);
+    var mIdx = m.idx;
+
+    var total7Day = 0;
+    recentRows.forEach(function(r) {
+      if (r.submitted) {
+        total7Day += Number(r.metrics[mIdx]) || 0;
+      }
+    });
+
+    document.getElementById('coordTrendSectionTitle').textContent =
+      '4. Cluster Activity Trend: ' + m.name + ' (Last 7 Working Days)';
+    document.getElementById('coordTrendTotalBadge').textContent =
+      '7-Day Cluster Total: ' + total7Day.toLocaleString('en-IN');
+
+    var maxVal = 1;
+    recentRows.forEach(function(r) {
+      if (r.submitted) {
+        var v = Number(r.metrics[mIdx]) || 0;
+        if (v > maxVal) maxVal = v;
+      }
+    });
+
+    var chartHTML = '';
+    recentRows.forEach(function(r) {
+      var isSubmitted = r.submitted;
+      var rawVal = isSubmitted ? (Number(r.metrics[mIdx]) || 0) : 0;
+
+      var displayVal = !isSubmitted
+        ? '<span style="color:#dc3545;font-size:10.5px;">No Report</span>'
+        : rawVal.toLocaleString('en-IN');
+
+      var barHeightPx = isSubmitted ? Math.max(Math.round((rawVal / maxVal) * 58), 6) : 6;
+      var barClass = isSubmitted ? 'trend-bar-fill' : 'trend-bar-fill missing';
+
+      chartHTML += '<div class="trend-card-col">' +
+        '<div class="trend-val-badge ' + (isSubmitted ? '' : 'missing') + '">' + displayVal + '</div>' +
+        '<div class="trend-bar-wrapper"><div class="' + barClass + '" style="height:' + barHeightPx + 'px;"></div></div>' +
+        '<div class="trend-date-label">' + r.date.slice(0, 5) + ' (' + r.submittedBranches + '/' + r.totalBranches + ')</div>' +
+        '</div>';
+    });
+    document.getElementById('coordTrendBox').innerHTML = chartHTML;
+  }
+
+  function renderCoordDetailTableRows() {
+    if (!latestCoordinatorData || !latestCoordinatorData.rows) return;
+
+    var branchFilter = document.getElementById('coordTableBranchFilter').value;
+    var statusFilter = document.getElementById('coordTableStatusFilter').value;
+
+    var filteredRows = latestCoordinatorData.rows.filter(function(r) {
+      if (branchFilter !== 'ALL' && r.branch !== branchFilter) return false;
+      if (statusFilter === 'SUBMITTED' && !r.submitted) return false;
+      if (statusFilter === 'MISSING' && r.submitted) return false;
+      return true;
+    });
+
+    var tableHTML = '<thead><tr>' +
+      '<th>Date</th><th>Branch Name</th><th>Status</th>' +
+      '<th>1. SB Total</th><th>2. Cent Queen</th><th>3. Through Tab</th>' +
+      '<th>4. CD Total</th><th>5. Cent Vyavsay</th>' +
+      '<th>6. PMJJBY</th><th>7. PMSBY</th>' +
+      '<th>8. PPF A/c</th><th>9. Sukanya A/c</th>' +
+      '<th>10. Cent eeZ</th>' +
+      '</tr></thead><tbody>';
+
+    if (filteredRows.length === 0) {
+      tableHTML += '<tr><td colspan="13" style="text-align:center; padding:14px; color:#6c757d;">No records match the selected filter.</td></tr>';
+    } else {
+      filteredRows.forEach(function(r) {
+        var isMissing = !r.submitted;
+        var rowClass = isMissing ? 'class="missing-row"' : '';
+        var statusBadge = isMissing
+          ? '<span class="badge-missing">No Report</span>'
+          : '<span style="color:#146c43; font-weight:700;">✅ Submitted</span>';
+
+        tableHTML += '<tr ' + rowClass + '>' +
+          '<td><b>' + r.date + '</b></td>' +
+          '<td style="text-align:left; font-weight:700; color:#146c43;">' + r.branch + '</td>' +
+          '<td style="text-align:center;">' + statusBadge + '</td>';
+
+        r.metrics.forEach(function(m) {
+          if (isMissing) {
+            tableHTML += '<td><span class="red-zero">0</span></td>';
+          } else {
+            tableHTML += '<td>' + m + '</td>';
+          }
+        });
+
+        tableHTML += '</tr>';
+      });
+    }
+
+    tableHTML += '</tbody>';
+    document.getElementById('coordTable').innerHTML = tableHTML;
+  }
+
+  function exportCoordinatorCSV() {
+    if (!latestCoordinatorData || latestCoordinatorData.rows.length === 0) {
+      alert('No data available to export.');
+      return;
+    }
+    var headers = [
+      "Date", "Branch Name", "Submission Status",
+      "1. SB Total", "2. Cent Queen", "3. Through Tab",
+      "4. CD Total", "5. Cent Vyavsay",
+      "6. PMJJBY Registered", "7. PMSBY Registered",
+      "8. PPF A/c Opened", "9. Sukanya A/c Opened",
+      "10. Cent eeZ Registered"
+    ];
+
+    var csvRows = [];
+    csvRows.push(headers.map(function(h) { return '"' + h + '"'; }).join(','));
+
+    latestCoordinatorData.rows.forEach(function(r) {
+      var statusText = r.submitted ? "Submitted" : "No Report";
+      var row = ['"' + r.date + '"', '"' + r.branch + '"', '"' + statusText + '"'];
+      r.metrics.forEach(function(m) { row.push('"' + m + '"'); });
+      csvRows.push(row.join(','));
+    });
+
+    var safeCoord = latestCoordinatorData.coordinator.replace(/\s+/g, '_');
+    downloadCSV(
+      csvRows.join('\r\n'),
+      safeCoord + '_ABH_Coordinator_Report_' + latestCoordinatorData.from + '_to_' + latestCoordinatorData.to + '.csv'
+    );
+  }
+</script>
+</body>
+</html>

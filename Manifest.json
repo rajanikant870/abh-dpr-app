@@ -1,0 +1,19 @@
+{
+  "name": "Central Bank of India - Siwan Region ABH DPR",
+  "short_name": "ABH DPR",
+  "description": "Daily Progress Report Portal for Assistant Branch Heads - Siwan Region",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7f5",
+  "theme_color": "#146c43",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
