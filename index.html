@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="ABH DPR">
   <title>Central Bank of India - Siwan Region ABH DPR</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     :root {
       --cbi-green: #146c43;
@@ -423,19 +423,74 @@
         <label>Employee ID *</label>
         <input type="text" id="loginEmpId" placeholder="Enter your Employee ID" style="text-transform:uppercase; margin-bottom:12px;" required>
 
-        <label>Password (Employee ID + DOB in ddmmyyyy) *</label>
+        <label>Password (Custom or Default EmpID + DOB in ddmmyyyy) *</label>
         <div style="display:flex; gap:6px; margin-bottom:4px;">
-          <input type="password" id="loginPassword" placeholder="e.g. EMP100115081990" style="margin-bottom:0;" required>
+          <input type="password" id="loginPassword" placeholder="e.g. EMP100115081990 or Custom Password" style="margin-bottom:0;" required>
           <button type="button" onclick="toggleStaffPwd()" style="padding:0 12px; border:1px solid #ced4da; border-radius:8px; background:#fff; cursor:pointer; font-size:13px;" title="Show/Hide Password">👁️</button>
         </div>
         <div style="font-size:11px; color:#6c757d; margin-bottom:14px;">
-          Format: <b>EmployeeID + Date of Birth (ddmmyyyy)</b> &mdash; e.g., <code>EMP100115081990</code>
+          First-time / Reset users: <b>EmployeeID + Date of Birth (ddmmyyyy)</b> &mdash; e.g., <code>EMP100115081990</code>
         </div>
 
         <div id="staffLoginError" class="pin-error" style="text-align:left;"></div>
 
         <button type="submit" class="btn-submit" id="staffLoginBtn">VERIFY &amp; UNLOCK FORM</button>
       </form>
+
+      <!-- One-Tap Biometric Login Button (Shown when enrolled on this personal device) -->
+      <div id="biometricLoginWrap" style="display:none; margin-top:12px;">
+        <button type="button" id="biometricLoginBtn" onclick="triggerBiometricLogin()"
+          style="width:100%; background:#0d6efd; color:#fff; border:none; border-radius:8px; padding:11px; font-size:13.5px; font-weight:700; cursor:pointer;">
+          👆 Login with Fingerprint / Face ID (<span id="bioEmpLabel"></span>)
+        </button>
+      </div>
+
+      <!-- Forgot Password / Reset Trigger -->
+      <div style="margin-top:12px; text-align:center;">
+        <button type="button" onclick="toggleResetPanel(true)"
+          style="background:none; border:none; color:var(--cbi-green); font-size:12px; font-weight:700; text-decoration:underline; cursor:pointer;">
+          Forgot Password? Reset to Default (EmpID + DOB)
+        </button>
+      </div>
+
+      <!-- Self-Service Password Reset Panel (Employee ID + DOB ONLY) -->
+      <div id="resetPasswordPanel" style="display:none; margin-top:14px; padding:14px; background:#fff8e6; border:1.5px solid #fbbf24; border-radius:10px;">
+        <div style="font-weight:800; color:#92400e; font-size:13.5px; margin-bottom:8px;">🔄 Reset Password to Default</div>
+        <label>Employee ID *</label>
+        <input type="text" id="resetEmpId" placeholder="e.g. EMP1001" style="text-transform:uppercase; margin-bottom:10px;">
+
+        <label>Date of Birth (ddmmyyyy) *</label>
+        <input type="text" id="resetDob" maxlength="8" inputmode="numeric" placeholder="e.g. 15081990" style="margin-bottom:12px;">
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="confirmResetBtn" onclick="submitPasswordReset()"
+            style="flex:1; background:#d97706; color:#fff; border:none; border-radius:8px; padding:10px; font-weight:700; font-size:13px; cursor:pointer;">
+            Reset to Default
+          </button>
+          <button type="button" onclick="toggleResetPanel(false)"
+            style="background:#e9ecef; color:#333; border:none; border-radius:8px; padding:10px 14px; font-weight:700; font-size:13px; cursor:pointer;">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- Create New Custom Password Panel (Shown on first login or after reset) -->
+      <div id="createPasswordPanel" style="display:none; margin-top:14px; padding:14px; background:#eef7f2; border:1.5px solid var(--cbi-green); border-radius:10px;">
+        <div style="font-weight:800; color:var(--cbi-green); font-size:14px; margin-bottom:4px;">🔐 Create Your Personal Password</div>
+        <div style="font-size:11.5px; color:#374151; margin-bottom:10px;">
+          Default password verified for <strong id="cpEmpName"></strong>. Set a personal password (minimum 6 characters; cannot be your Employee ID or DOB).
+        </div>
+
+        <label>New Password *</label>
+        <input type="password" id="newCustomPass" placeholder="Minimum 6 characters" style="margin-bottom:10px;">
+
+        <label>Confirm New Password *</label>
+        <input type="password" id="confirmCustomPass" placeholder="Re-enter new password" style="margin-bottom:12px;">
+
+        <button type="button" id="saveCustomPassBtn" class="btn-submit" onclick="submitNewCustomPassword()">
+          SAVE PASSWORD &amp; UNLOCK FORM
+        </button>
+      </div>
     </div>
 
     <div id="formSectionWrapper" style="display:none;">
@@ -446,6 +501,24 @@
         <div style="display:flex; align-items:center; gap:6px;">
           <span id="sessionCountdownBadge" class="session-timer-pill" title="Remaining login session time">⏱️ 05:00</span>
           <button type="button" class="btn-logout-sm" onclick="logoutStaff(false)">Logout</button>
+        </div>
+      </div>
+
+      <!-- Optional Biometric Enrollment Prompt (Shown after custom password creation) -->
+      <div id="biometricEnrollBanner" style="display:none; margin-bottom:14px; padding:12px; background:#e7f1ff; border:1.5px solid #0d6efd; border-radius:10px;">
+        <div style="font-weight:800; color:#084298; font-size:13px; margin-bottom:4px;">👆 Enable Fingerprint / Face Unlock?</div>
+        <div style="font-size:11.5px; color:#1f2937; margin-bottom:10px;">
+          Unlock future DPR logins with one tap on this personal phone. <em>(Do not enable on shared branch computers.)</em>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="enrollBiometricDevice()"
+            style="flex:1; background:#0d6efd; color:#fff; border:none; border-radius:7px; padding:8px; font-weight:700; font-size:12.5px; cursor:pointer;">
+            Enable Biometrics
+          </button>
+          <button type="button" onclick="document.getElementById('biometricEnrollBanner').style.display='none'"
+            style="background:#fff; color:#495057; border:1px solid #ced4da; border-radius:7px; padding:8px 12px; font-weight:700; font-size:12.5px; cursor:pointer;">
+            Skip
+          </button>
         </div>
       </div>
 
@@ -926,13 +999,10 @@
 
 <script>
   // =========================================================================
-  // STEP 3 CONFIGURATION: PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+  // GOOGLE APPS SCRIPT WEB APP URL
   // =========================================================================
   const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwuWBmhSiEI96u_3wpORJxbQr4qTByenBzKRDkpsc5bNFlGxfF6TF7xEg0FHPKNp8Gv/exec";
 
-  /**
-   * Bridge function replacing google.script.run for the standalone PWA
-   */
   function callGasApi(action, params) {
     if (!GAS_API_URL || GAS_API_URL.indexOf("PASTE_YOUR_WEB_APP") > -1) {
       return Promise.reject(new Error("Please paste your Google Apps Script /exec URL into GAS_API_URL inside index.html."));
@@ -1007,6 +1077,10 @@
   var sessionExpiresAt = 0;
   var sessionCountdownInterval = null;
 
+  var pendingSetupEmpId = "";
+  var pendingSetupDob = "";
+  var pendingSetupDefaultPwd = "";
+
   var sessionPin = "";
   var latestSummaryData = null;
   var latestPendingBranches = [];
@@ -1056,6 +1130,14 @@
         if (this.value === '') this.value = '0';
       });
     });
+
+    // Show 1-tap biometric unlock if enrolled on this personal device
+    var savedBioEmp = localStorage.getItem('abh_bio_empId');
+    var savedBioCred = localStorage.getItem('abh_bio_credId');
+    if (savedBioEmp && savedBioCred && window.PublicKeyCredential) {
+      document.getElementById('bioEmpLabel').textContent = savedBioEmp;
+      document.getElementById('biometricLoginWrap').style.display = 'block';
+    }
 
     callGasApi('getInitialAppConfig', {})
       .then(function(cfg) {
@@ -1138,7 +1220,20 @@
   }
 
   // ==========================================
-  // 300-SECOND SESSION TIMER & LOGIN LOGIC
+  // ZERO OUT DPR INPUTS (ON BRANCH CHANGE / RESET)
+  // ==========================================
+  function zeroOutDprInputs() {
+    document.getElementById('existingBanner').style.display = 'none';
+    for (var i = 1; i <= 10; i++) {
+      var inp = document.getElementById('f' + i);
+      if (inp) inp.value = '0';
+      var el = document.getElementById('w' + i);
+      if (el) el.textContent = 'Zero';
+    }
+  }
+
+  // ==========================================
+  // 300-SECOND SESSION TIMER, PASSWORD, RESET & BIOMETRIC LOGIN
   // ==========================================
   function startSessionCountdown(expiresAtTimestamp) {
     stopSessionCountdown();
@@ -1185,9 +1280,57 @@
     pwdEl.type = (pwdEl.type === 'password') ? 'text' : 'password';
   }
 
+  function toggleResetPanel(show) {
+    document.getElementById('resetPasswordPanel').style.display = show ? 'block' : 'none';
+    if (show) {
+      document.getElementById('createPasswordPanel').style.display = 'none';
+      document.getElementById('staffLoginError').style.display = 'none';
+      var typedEmpId = document.getElementById('loginEmpId').value.trim().toUpperCase();
+      if (typedEmpId) document.getElementById('resetEmpId').value = typedEmpId;
+    }
+  }
+
+  function submitPasswordReset() {
+    var empId = document.getElementById('resetEmpId').value.trim().toUpperCase();
+    var dob = document.getElementById('resetDob').value.replace(/\D/g, '');
+    var btn = document.getElementById('confirmResetBtn');
+
+    if (!empId || dob.length !== 8) {
+      alert('Please enter your Employee ID and 8-digit DOB (ddmmyyyy).');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Resetting...';
+
+    callGasApi('resetPassword', { empId: empId, dob: dob })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.textContent = 'Reset to Default';
+        alert(res && res.message ? res.message : 'Reset completed.');
+        if (res && res.status === 'success') {
+          if (localStorage.getItem('abh_bio_empId') === empId) {
+            localStorage.removeItem('abh_bio_empId');
+            localStorage.removeItem('abh_bio_credId');
+            document.getElementById('biometricLoginWrap').style.display = 'none';
+          }
+          toggleResetPanel(false);
+          document.getElementById('resetDob').value = '';
+          document.getElementById('loginEmpId').value = empId;
+          document.getElementById('loginPassword').value = '';
+          document.getElementById('loginPassword').focus();
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'Reset to Default';
+        alert('Error resetting password: ' + err.message);
+      });
+  }
+
   function handleStaffLogin(e) {
     e.preventDefault();
-    var empId = document.getElementById('loginEmpId').value.trim();
+    var empId = document.getElementById('loginEmpId').value.trim().toUpperCase();
     var pwd = document.getElementById('loginPassword').value.trim();
     var errBox = document.getElementById('staffLoginError');
     var btn = document.getElementById('staffLoginBtn');
@@ -1200,12 +1343,24 @@
       .then(function(res) {
         btn.disabled = false;
         btn.textContent = 'VERIFY & UNLOCK FORM';
+
+        if (res && res.status === 'must_set_password') {
+          pendingSetupEmpId = res.empId;
+          pendingSetupDob = String(res.dob || '').trim();
+          pendingSetupDefaultPwd = pwd;
+          document.getElementById('cpEmpName').textContent = res.empName + ' (' + res.empId + ')';
+          document.getElementById('resetPasswordPanel').style.display = 'none';
+          document.getElementById('createPasswordPanel').style.display = 'block';
+          document.getElementById('newCustomPass').focus();
+          return;
+        }
+
         if (res && res.status === 'success') {
           var ttl = res.timeoutSeconds || SESSION_TIMEOUT_SECONDS;
           var exp = (res.user && res.user.expiresAt) ? res.user.expiresAt : (Date.now() + ttl * 1000);
           sessionStorage.setItem('abh_staff_token', res.token);
           sessionStorage.setItem('abh_staff_expires', String(exp));
-          applyLoggedInStaffState(res.token, res.user, exp);
+          applyLoggedInStaffState(res.token, res.user, exp, false);
         } else {
           errBox.textContent = '❌ ' + (res && res.message ? res.message : 'Login failed.');
           errBox.style.display = 'block';
@@ -1217,6 +1372,166 @@
         errBox.textContent = '❌ Server error: ' + err.message;
         errBox.style.display = 'block';
       });
+  }
+
+  function submitNewCustomPassword() {
+    var p1 = document.getElementById('newCustomPass').value.trim();
+    var p2 = document.getElementById('confirmCustomPass').value.trim();
+    var btn = document.getElementById('saveCustomPassBtn');
+
+    if (p1.length < 6) {
+      alert('Password must be at least 6 characters long.');
+      return;
+    }
+    if (p1 !== p2) {
+      alert('Passwords do not match. Please re-enter.');
+      return;
+    }
+
+    // Restriction: Employee ID, DOB, or EmpID+DOB cannot be set as password
+    var p1Upper = p1.toUpperCase();
+    if (
+      p1Upper === pendingSetupEmpId ||
+      (pendingSetupDob && p1Upper === pendingSetupDob) ||
+      p1Upper === pendingSetupDefaultPwd.toUpperCase()
+    ) {
+      alert('Password cannot be your Employee ID, DOB, or default EmpID+DOB.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Saving Password...';
+
+    callGasApi('setCustomPassword', {
+      empId: pendingSetupEmpId,
+      defaultPassword: pendingSetupDefaultPwd,
+      newPassword: p1
+    })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.textContent = 'SAVE PASSWORD & UNLOCK FORM';
+
+        if (res && res.status === 'success') {
+          document.getElementById('createPasswordPanel').style.display = 'none';
+          document.getElementById('newCustomPass').value = '';
+          document.getElementById('confirmCustomPass').value = '';
+
+          var ttl = res.timeoutSeconds || SESSION_TIMEOUT_SECONDS;
+          var exp = (res.user && res.user.expiresAt) ? res.user.expiresAt : (Date.now() + ttl * 1000);
+          sessionStorage.setItem('abh_staff_token', res.token);
+          sessionStorage.setItem('abh_staff_expires', String(exp));
+          applyLoggedInStaffState(res.token, res.user, exp, true);
+        } else {
+          alert(res && res.message ? res.message : 'Unable to save password.');
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'SAVE PASSWORD & UNLOCK FORM';
+        alert('Error saving password: ' + err.message);
+      });
+  }
+
+  // WebAuthn Biometric Helpers
+  function bufferToBase64Url_(buf) {
+    var bytes = new Uint8Array(buf);
+    var str = '';
+    for (var i = 0; i < bytes.byteLength; i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBuffer_(b64url) {
+    var b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  async function enrollBiometricDevice() {
+    if (!loggedStaffUser || !staffSessionToken) return;
+    try {
+      var challenge = crypto.getRandomValues(new Uint8Array(32));
+      var cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: challenge,
+          rp: { name: 'Central Bank of India - ABH DPR', id: window.location.hostname },
+          user: {
+            id: new TextEncoder().encode(loggedStaffUser.empId),
+            name: loggedStaffUser.empId,
+            displayName: loggedStaffUser.empName || loggedStaffUser.empId
+          },
+          pubKeyCredParams: [
+            { alg: -7, type: 'public-key' },
+            { alg: -257, type: 'public-key' }
+          ],
+          authenticatorSelection: {
+            authenticatorAttachment: 'platform',
+            userVerification: 'required'
+          },
+          timeout: 60000
+        }
+      });
+
+      var credId = bufferToBase64Url_(cred.rawId);
+      var res = await callGasApi('saveBiometricCredential', {
+        token: staffSessionToken,
+        empId: loggedStaffUser.empId,
+        credentialId: credId
+      });
+
+      if (res && res.status === 'success') {
+        localStorage.setItem('abh_bio_empId', loggedStaffUser.empId);
+        localStorage.setItem('abh_bio_credId', credId);
+        document.getElementById('bioEmpLabel').textContent = loggedStaffUser.empId;
+        document.getElementById('biometricLoginWrap').style.display = 'block';
+        document.getElementById('biometricEnrollBanner').style.display = 'none';
+        alert('✅ Fingerprint / Face Unlock enabled for ' + loggedStaffUser.empId + ' on this device.');
+      } else {
+        alert(res && res.message ? res.message : 'Unable to register biometric device.');
+      }
+    } catch (err) {
+      alert('Biometric setup cancelled or unavailable on this browser.');
+    }
+  }
+
+  async function triggerBiometricLogin() {
+    var empId = localStorage.getItem('abh_bio_empId');
+    var credId = localStorage.getItem('abh_bio_credId');
+    if (!empId || !credId) return;
+
+    var btn = document.getElementById('biometricLoginBtn');
+    btn.disabled = true;
+
+    try {
+      var challenge = crypto.getRandomValues(new Uint8Array(32));
+      await navigator.credentials.get({
+        publicKey: {
+          challenge: challenge,
+          allowCredentials: [{ id: base64UrlToBuffer_(credId), type: 'public-key' }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+
+      var res = await callGasApi('authenticateBiometric', { empId: empId, credentialId: credId });
+      if (res && res.status === 'success') {
+        var ttl = res.timeoutSeconds || SESSION_TIMEOUT_SECONDS;
+        var exp = (res.user && res.user.expiresAt) ? res.user.expiresAt : (Date.now() + ttl * 1000);
+        sessionStorage.setItem('abh_staff_token', res.token);
+        sessionStorage.setItem('abh_staff_expires', String(exp));
+        applyLoggedInStaffState(res.token, res.user, exp, false);
+      } else {
+        localStorage.removeItem('abh_bio_empId');
+        localStorage.removeItem('abh_bio_credId');
+        document.getElementById('biometricLoginWrap').style.display = 'none';
+        alert(res && res.message ? res.message : 'Biometric login expired. Please enter your password.');
+      }
+    } catch (err) {
+      alert('Biometric verification cancelled. Please use your password above.');
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   function restoreStaffSession() {
@@ -1234,7 +1549,7 @@
       .then(function(user) {
         if (user) {
           var exp = user.expiresAt || savedExp || (Date.now() + SESSION_TIMEOUT_SECONDS * 1000);
-          applyLoggedInStaffState(savedToken, user, exp);
+          applyLoggedInStaffState(savedToken, user, exp, false);
         } else {
           sessionStorage.removeItem('abh_staff_token');
           sessionStorage.removeItem('abh_staff_expires');
@@ -1243,12 +1558,19 @@
       .catch(function() {});
   }
 
-  function applyLoggedInStaffState(token, user, exp) {
+  function applyLoggedInStaffState(token, user, exp, offerBiometric) {
     staffSessionToken = token;
     loggedStaffUser = user;
+    zeroOutDprInputs();
 
     document.getElementById('staffLoginBox').style.display = 'none';
     document.getElementById('formSectionWrapper').style.display = 'block';
+
+    if (offerBiometric && window.PublicKeyCredential) {
+      document.getElementById('biometricEnrollBanner').style.display = 'block';
+    } else {
+      document.getElementById('biometricEnrollBanner').style.display = 'none';
+    }
 
     startSessionCountdown(exp);
 
@@ -1299,8 +1621,12 @@
     sessionStorage.removeItem('abh_staff_token');
     sessionStorage.removeItem('abh_staff_expires');
 
+    zeroOutDprInputs();
     document.getElementById('staffLoginForm').reset();
     document.getElementById('staffLoginError').style.display = 'none';
+    document.getElementById('createPasswordPanel').style.display = 'none';
+    document.getElementById('resetPasswordPanel').style.display = 'none';
+    document.getElementById('biometricEnrollBanner').style.display = 'none';
     document.getElementById('formSectionWrapper').style.display = 'none';
     document.getElementById('confirmationBox').style.display = 'none';
     document.getElementById('dprForm').style.display = 'block';
@@ -1319,6 +1645,9 @@
   // FORM & COORDINATOR HANDLERS
   // ==========================================
   function onBranchChange() {
+    // Always reset all DPR inputs to 0 when switching branches
+    zeroOutDprInputs();
+
     var branch = document.getElementById('branchName').value;
     var badge = document.getElementById('formCoordinatorBadge');
     var nameSpan = document.getElementById('formCoordinatorName');
@@ -1556,14 +1885,8 @@
     var tzOffset = new Date().getTimezoneOffset() * 60000;
     var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
     document.getElementById('reportDateInput').value = todayISO >= DPR_START_ISO ? todayISO : DPR_START_ISO;
-    document.getElementById('existingBanner').style.display = 'none';
-    
-    for (var i = 1; i <= 10; i++) {
-      var inp = document.getElementById('f' + i);
-      if (inp) inp.value = '0';
-      var el = document.getElementById('w' + i);
-      if (el) el.textContent = 'Zero';
-    }
+
+    zeroOutDprInputs();
 
     if (loggedStaffUser && loggedStaffUser.role === 'STAFF') {
       document.getElementById('branchName').value = loggedStaffUser.branch;
