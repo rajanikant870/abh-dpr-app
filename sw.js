@@ -1,10 +1,8 @@
-const CACHE_NAME = "abh-dpr-pwa-v6";
+const CACHE_NAME = "abh-dpr-pwa-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./manifest.json"
 ];
 
 self.addEventListener("install", function(event) {
