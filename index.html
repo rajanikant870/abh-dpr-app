@@ -21,8 +21,8 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { background: #e9ecef; margin: 0; padding: 12px; color: #212529; }
-    .container { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-    .container.wide { max-width: 1400px; }
+    .container { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .container.wide { max-width: 1440px; }
     
     .app-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .pwa-install-btn {
@@ -124,6 +124,32 @@
     .word-preview { font-size: 11.5px; font-weight: 600; color: #0d6efd; margin-bottom: 10px; min-height: 16px; line-height: 1.2; }
 
     .section-card { background: var(--cbi-light); border-left: 4px solid var(--cbi-green); border-radius: 10px; padding: 12px 12px 4px 12px; margin-bottom: 14px; }
+    .op-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0d6efd; border-radius: 10px; padding: 13px; margin-bottom: 14px; }
+    .op-card-title { font-size: 13.5px; font-weight: 800; color: #084298; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .op-group { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-top: 9px; }
+    .op-group-heading { font-size: 12.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px; }
+    .op-date-row { padding: 7px 0; border-top: 1px dashed #e2e8f0; }
+    .op-date-row:first-of-type { border-top: none; padding-top: 2px; }
+    .op-row-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .op-date-lbl { font-size: 12.5px; font-weight: 600; color: #334155; }
+    .op-carry-tag { background: #fff3cd; color: #856404; border: 1px solid #ffe69c; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+    .op-choice-group { display: inline-flex; gap: 6px; }
+    .op-choice-btn {
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .op-choice-btn.yes-active { background: #198754; color: #fff; border-color: #198754; }
+    .op-choice-btn.no-active { background: #dc3545; color: #fff; border-color: #dc3545; }
+    .op-reason-wrap { margin-top: 7px; }
+    .op-reason-input { font-size: 12.5px; padding: 8px 10px; border: 1.5px solid #f5c2c7; background: #fff8f8; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .banner-existing { display: none; background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
@@ -143,8 +169,8 @@
     .pin-input { text-align: center; font-size: 22px; letter-spacing: 8px; font-weight: 700; padding: 10px; }
     .pin-error { color: #dc3545; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; display: none; }
 
-    #summaryView, #individualView, #coordinatorView, #statusView { display: none; }
-    #summaryContent, #statusContent { display: none; }
+    #summaryView, #individualView, #coordinatorView, #statusView, #complianceView { display: none; }
+    #summaryContent, #statusContent, #complianceContent { display: none; }
     
     .kpi-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .kpi-card { flex: 1; min-width: 130px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px; text-align: center; }
@@ -178,8 +204,10 @@
 
     .red-zero { color: #dc3545; font-weight: 800; font-size: 13px; }
     .badge-missing { background: #dc3545; color: #fff; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; display: inline-block; }
+    .badge-yes { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .badge-no { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; display: inline-block; }
 
-    /* Reporting Status Matrix Specific Styling */
+    /* Reporting Status & Operational Compliance Matrix Styling */
     .legend-bar {
       display: flex;
       flex-wrap: wrap;
@@ -230,7 +258,7 @@
       justify-content: center;
       vertical-align: middle;
     }
-    #statusPrintHeader {
+    #statusPrintHeader, #compliancePrintHeader {
       display: none;
     }
 
@@ -338,7 +366,7 @@
         max-height: none !important;
         margin: 0 !important;
       }
-      th, td, tr, .kpi-card, .widget-box, .zero-pill, .banner-existing {
+      th, td, tr, .kpi-card, .widget-box, .zero-pill, .banner-existing, .badge-yes, .badge-no {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -364,22 +392,28 @@
       }
 
       body.printing-status-matrix h1,
-      body.printing-status-matrix #mainSubtitle {
+      body.printing-status-matrix #mainSubtitle,
+      body.printing-compliance-matrix h1,
+      body.printing-compliance-matrix #mainSubtitle {
         display: none !important;
       }
-      body.printing-status-matrix #statusPrintHeader {
+      body.printing-status-matrix #statusPrintHeader,
+      body.printing-compliance-matrix #compliancePrintHeader {
         display: block !important;
         text-align: center;
         margin-bottom: 6px;
         border-bottom: 1.5px solid #146c43;
         padding-bottom: 4px;
       }
-      body.printing-status-matrix .status-matrix-table {
+      body.printing-status-matrix .status-matrix-table,
+      body.printing-compliance-matrix .status-matrix-table {
         font-size: 8.5px !important;
         line-height: 1.15 !important;
       }
       body.printing-status-matrix .status-matrix-table th,
-      body.printing-status-matrix .status-matrix-table td {
+      body.printing-status-matrix .status-matrix-table td,
+      body.printing-compliance-matrix .status-matrix-table th,
+      body.printing-compliance-matrix .status-matrix-table td {
         padding: 1.8px 3px !important;
       }
       body.printing-status-matrix .status-icon-wrap svg {
@@ -404,6 +438,7 @@
     <button class="nav-tab" id="tabIndividual" onclick="switchView('individual')">📊 Individual Report</button>
     <button class="nav-tab" id="tabCoordinator" onclick="switchView('coordinator')">👥 Coordinator Report</button>
     <button class="nav-tab" id="tabStatus" onclick="switchView('status')">📅 Reporting Status</button>
+    <button class="nav-tab" id="tabCompliance" onclick="switchView('compliance')">🛡️ Operational Compliance</button>
     <button class="nav-tab" id="tabSummary" onclick="switchView('summary')">🔒 Executive Summary</button>
   </div>
 
@@ -437,7 +472,7 @@
         <button type="submit" class="btn-submit" id="staffLoginBtn">VERIFY &amp; UNLOCK FORM</button>
       </form>
 
-      <!-- One-Tap Biometric Login Button (Shown when enrolled on this personal device) -->
+      <!-- One-Tap Biometric Login Button -->
       <div id="biometricLoginWrap" style="display:none; margin-top:12px;">
         <button type="button" id="biometricLoginBtn" onclick="triggerBiometricLogin()"
           style="width:100%; background:#0d6efd; color:#fff; border:none; border-radius:8px; padding:11px; font-size:13.5px; font-weight:700; cursor:pointer;">
@@ -474,7 +509,7 @@
         </div>
       </div>
 
-      <!-- Create New Custom Password Panel (Shown on first login or after reset) -->
+      <!-- Create New Custom Password Panel -->
       <div id="createPasswordPanel" style="display:none; margin-top:14px; padding:14px; background:#eef7f2; border:1.5px solid var(--cbi-green); border-radius:10px;">
         <div style="font-weight:800; color:var(--cbi-green); font-size:14px; margin-bottom:4px;">🔐 Create Your Personal Password</div>
         <div style="font-size:11.5px; color:#374151; margin-bottom:10px;">
@@ -504,7 +539,7 @@
         </div>
       </div>
 
-      <!-- Optional Biometric Enrollment Prompt (Shown after custom password creation) -->
+      <!-- Optional Biometric Enrollment Prompt -->
       <div id="biometricEnrollBanner" style="display:none; margin-bottom:14px; padding:12px; background:#e7f1ff; border:1.5px solid #0d6efd; border-radius:10px;">
         <div style="font-weight:800; color:#084298; font-size:13px; margin-bottom:4px;">👆 Enable Fingerprint / Face Unlock?</div>
         <div style="font-size:11.5px; color:#1f2937; margin-bottom:10px;">
@@ -526,10 +561,10 @@
 
       <form id="dprForm" onsubmit="handleFormSubmit(event)">
         <label>Date *</label>
-        <input type="date" id="reportDateInput" min="2026-11-23" onchange="checkForExistingReport()" style="margin-bottom:12px;" required>
+        <input type="date" id="reportDateInput" min="2026-11-23" onchange="onReportDateOrBranchChange()" style="margin-bottom:12px;" required>
 
         <label>Branch Name <span id="branchLockIndicator">🔒 (Auto-Locked to Employee ID)</span> *</label>
-        <select id="branchName" class="locked-branch" onchange="onBranchChange(); checkForExistingReport();" style="margin-bottom:6px;" required disabled>
+        <select id="branchName" class="locked-branch" onchange="onBranchChange()" style="margin-bottom:6px;" required disabled>
           <option value="">-- Select your Branch --</option>
         </select>
         
@@ -602,6 +637,17 @@
           <div id="w10" class="word-preview">Zero</div>
         </div>
 
+        <!-- OPERATIONAL CHECK POINTS SECTION (T+1 COMPLIANCES) -->
+        <div class="op-card" id="operationalCheckpointSection">
+          <div class="op-card-title">
+            <span>🛡️ Operational Check Points (T+1 Compliance)</span>
+            <span style="font-size:11px; font-weight:600; color:#475569;">Mandatory</span>
+          </div>
+          <div id="operationalCheckpointBody" style="font-size:12px; color:#64748b;">
+            Select a Branch and Date above to load T+1 operational checkpoints.
+          </div>
+        </div>
+
         <button type="submit" class="btn-submit" id="submitBtn">SUBMIT REPORT</button>
       </form>
 
@@ -670,7 +716,7 @@
     </div>
 
     <div id="indResults" style="display:none;">
-      <h3 style="margin:6px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">1. Reporting Compliance Status</h3>
+      <h3 style="margin:6px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">1. Reporting &amp; Operational Compliance Status</h3>
       <div class="kpi-bar" id="indKpiBar"></div>
 
       <h3 style="margin:16px 0 6px 0; font-size:14.5px; color:var(--cbi-green);">2. Monthly Target vs. Actual Range Achievement</h3>
@@ -779,7 +825,7 @@
 
       <div class="toolbar-box">
         <div id="coordTableHeading" style="font-size:14px; font-weight:700; color:var(--cbi-green);">
-          5. Date-Wise Detailed Records (With Branch)
+          5. Date-Wise Detailed Records (With Branch &amp; Operational Compliance)
         </div>
         <div class="no-print" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <select id="coordTableBranchFilter" onchange="renderCoordDetailTableRows()" style="width:auto; min-width:150px; padding:5px 8px; font-size:12px; margin-bottom:0;">
@@ -904,7 +950,101 @@
     </div>
   </div>
 
-  <!-- VIEW 5: EXECUTIVE SUMMARY -->
+  <!-- VIEW 5: OPERATIONAL COMPLIANCE REPORT (NEW TAB) -->
+  <div id="complianceView">
+    <div id="compliancePinLockBox" class="pin-lock-box no-print">
+      <div style="font-size:32px; margin-bottom:6px;">🛡️</div>
+      <h3 style="margin:0 0 6px 0; color:#146c43;">Regional Office Access</h3>
+      <p style="font-size:12.5px; color:#6c757d; margin-top:0;">Enter 4-digit PIN to view Operational Compliance Report</p>
+      <form onsubmit="verifyPinForCompliance(event)">
+        <input type="password" id="compliancePinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" required>
+        <div id="compliancePinError" class="pin-error">❌ Incorrect PIN. Please try again.</div>
+        <button type="submit" class="btn-submit" id="complianceUnlockBtn">UNLOCK OPERATIONAL COMPLIANCE</button>
+      </form>
+    </div>
+
+    <div id="complianceContent">
+      <div class="no-print" style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:10px; padding:15px; margin-bottom:15px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; color:var(--cbi-green); font-size:15px;">Date-Range Operational Compliance Report (EVVR &amp; Supplementary T+1)</h3>
+          <button class="btn-action" style="background:#dc3545; color:#fff;" onclick="lockAllPinViews()">🔒 Lock</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;">
+          <div>
+            <label>From Date *</label>
+            <input type="date" id="compFromDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+          </div>
+          <div>
+            <label>To Date (Max: Today) *</label>
+            <input type="date" id="compToDate" min="2026-11-23" value="2026-11-23" style="margin-bottom:0;" required>
+          </div>
+          <div>
+            <label>RO Coordinator</label>
+            <select id="compCoordFilter" style="margin-bottom:0;">
+              <option value="ALL">All Coordinators</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-submit" style="padding:10px 14px; font-size:12.5px; height:42px; flex:1;" onclick="loadComplianceMatrix()">View Compliance</button>
+            <button type="button" class="btn-action" id="btnExportCompPDF" style="background:#343a40; color:#fff; display:none; height:42px;" onclick="exportComplianceMatrixPDF()">🖨️ Export PDF</button>
+            <button type="button" class="btn-action" id="btnExportCompCSV" style="background:#198754; color:#fff; display:none; height:42px;" onclick="exportComplianceMatrixCSV()">📥 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="complianceLoading" style="display:none;">
+        <div class="cbi-spinner-box">
+          <svg class="cbi-rotating-emblem" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <use href="#cbiArm" />
+            <use href="#cbiArm" transform="rotate(90 100 100)" />
+            <use href="#cbiArm" transform="rotate(180 100 100)" />
+            <use href="#cbiArm" transform="rotate(270 100 100)" />
+            <polygon points="100,74 126,100 100,126 74,100" fill="#ffffff" />
+          </svg>
+          <div style="margin-top:14px; font-size:13px; font-weight:700; color:var(--cbi-green); letter-spacing:0.3px;">
+            Generating Operational Compliance Matrix...
+          </div>
+        </div>
+      </div>
+
+      <div id="complianceResults" style="display:none;">
+        <div id="compliancePrintHeader">
+          <div style="font-size:15px; font-weight:800; color:#146c43;">CENTRAL BANK OF INDIA - SIWAN REGION</div>
+          <div id="compliancePrintSubHeader" style="font-size:11px; font-weight:700; color:#212529; margin-top:2px;"></div>
+          <div style="font-size:10px; color:#495057; margin-top:3px;">
+            Checkpoints: <b>EVVR</b> = EVVR Upload (T+1) &nbsp;|&nbsp; <b>Supp</b> = Supplementary Upload (T+1) &nbsp;|&nbsp; <b>Yes</b> = Complied &nbsp;|&nbsp; <b>No</b> = Non-Complied
+          </div>
+        </div>
+
+        <div class="kpi-bar no-print" id="complianceKpiBar"></div>
+
+        <div class="legend-bar no-print" style="justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <span class="legend-item"><span class="badge-yes">Yes</span> Complied</span>
+            <span class="legend-item"><span class="badge-no">No</span> Not Complied (Hover cell or check notes below for reason)</span>
+            <span class="legend-item"><span style="color:#6c757d; font-weight:700;">-</span> Pending / Not Reported</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="compPdfModeBadge" style="font-size:11px; background:#e8f5e9; color:#146c43; padding:3px 8px; border-radius:5px; border:1px solid #c3e6cb;"></span>
+            <select id="compOnlyNoFilter" onchange="filterComplianceMatrixTable()" style="width:auto; padding:5px 8px; font-size:12px; margin-bottom:0;">
+              <option value="ALL">All Branches</option>
+              <option value="HAS_NO">Branches with 'No' Only</option>
+            </select>
+            <input type="text" id="compBranchSearch" oninput="filterComplianceMatrixTable()" placeholder="🔍 Filter Branch..." style="width:160px; padding:5px 9px; font-size:12px; margin-bottom:0;">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="status-matrix-table" id="complianceMatrixTable"></table>
+        </div>
+
+        <div id="complianceReasonsFootnotes" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 6: EXECUTIVE SUMMARY -->
   <div id="summaryView">
     <div id="pinLockBox" class="pin-lock-box no-print">
       <div style="font-size:32px; margin-bottom:6px;">🔐</div>
@@ -925,6 +1065,7 @@
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; flex:1;">
           <button class="btn-action btn-copy" onclick="loadSummary()">🔄 Refresh</button>
+          <button class="btn-action" id="btnToggleExecOpOnly" style="background:#0d6efd; color:#fff; font-weight:700;" onclick="toggleExecOperationalOnly()">🛡️ Operational Checkpoints Only</button>
           <button class="btn-action btn-wa" onclick="copyBossSummaryText()">📋 Copy Summary</button>
           <button class="btn-action" style="background:#198754; color:#fff;" onclick="exportSummaryCSV()">📥 Export CSV / Excel</button>
           <button class="btn-action" style="background:#fd7e14; color:#fff;" onclick="copyPendingList()">⚠️ Copy Pending</button>
@@ -953,29 +1094,54 @@
         </div>
       </div>
 
-      <h3 style="margin:12px 0 6px 0; font-size:15px; color:#146c43;">1. Regional Executive Summary (Consolidated - ABH DPR)</h3>
-      <div class="table-wrap">
-        <table id="execSummaryTable"></table>
-      </div>
-
-      <div class="widget-grid" id="leaderboardGrid"></div>
-
-      <div class="toolbar-box no-print">
-        <div id="branchTableHeading" style="font-size:13.5px; font-weight:700; color:var(--cbi-green);">
-          2. Branch-Wise Detailed Progress
+      <!-- FULL EXECUTIVE SUMMARY SECTION -->
+      <div id="execFullBusinessSection">
+        <h3 style="margin:12px 0 6px 0; font-size:15px; color:#146c43;">1. Regional Executive Summary (Consolidated - ABH DPR)</h3>
+        <div class="table-wrap">
+          <table id="execSummaryTable"></table>
         </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="text" id="tableSearchInput" oninput="filterBranchTable()" placeholder="🔍 Filter Branch Name..." style="width:180px; padding:6px 10px; font-size:12.5px; margin-bottom:0;">
-          <div style="display:flex; gap:4px; flex-wrap:wrap;">
-            <button class="btn-action" style="background:#495057; color:#fff;" onclick="toggleColumns('all')">All Columns</button>
-            <button class="btn-action" style="background:#146c43; color:#fff;" onclick="toggleColumns('biz')">Main Metrics Only</button>
-            <button class="btn-action" style="background:#6f42c1; color:#fff;" onclick="toggleColumns('sub')">Sub-Metrics Only</button>
+
+        <div class="widget-grid" id="leaderboardGrid"></div>
+
+        <div class="toolbar-box no-print">
+          <div id="branchTableHeading" style="font-size:13.5px; font-weight:700; color:var(--cbi-green);">
+            2. Branch-Wise Detailed Progress
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="tableSearchInput" oninput="filterBranchTable()" placeholder="🔍 Filter Branch Name..." style="width:180px; padding:6px 10px; font-size:12.5px; margin-bottom:0;">
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button class="btn-action" style="background:#495057; color:#fff;" onclick="toggleColumns('all')">All Columns</button>
+              <button class="btn-action" style="background:#146c43; color:#fff;" onclick="toggleColumns('biz')">Main Metrics Only</button>
+              <button class="btn-action" style="background:#6f42c1; color:#fff;" onclick="toggleColumns('sub')">Sub-Metrics Only</button>
+            </div>
           </div>
         </div>
+
+        <div class="table-wrap">
+          <table id="branchTable"></table>
+        </div>
       </div>
 
-      <div class="table-wrap">
-        <table id="branchTable"></table>
+      <!-- OPERATIONAL CHECKPOINTS ONLY SECTION (Toggled via Button) -->
+      <div id="execOperationalOnlySection" style="display:none;">
+        <div class="kpi-bar" id="execOpKpiBar"></div>
+        <div class="toolbar-box no-print">
+          <div id="execOpHeading" style="font-size:14px; font-weight:700; color:#084298;">
+            🛡️ Operational Check Points Only (EVVR &amp; Supplementary T+1)
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="execOpStatusFilter" onchange="filterExecOpTable()" style="width:auto; padding:5px 9px; font-size:12px; margin-bottom:0;">
+              <option value="ALL">All Branches</option>
+              <option value="NO_ONLY">Non-Compliant ('No') Only</option>
+              <option value="YES_ONLY">Fully Compliant ('Yes') Only</option>
+              <option value="PENDING_ONLY">DPR Not Submitted</option>
+            </select>
+            <input type="text" id="execOpBranchSearch" oninput="filterExecOpTable()" placeholder="🔍 Filter Branch..." style="width:175px; padding:5px 9px; font-size:12px; margin-bottom:0;">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="execOpOnlyTable"></table>
+        </div>
       </div>
     </div>
   </div>
@@ -1081,19 +1247,34 @@
   var pendingSetupDob = "";
   var pendingSetupDefaultPwd = "";
 
+  // Operational Checkpoints active state on Entry Form
+  var currentOpEvvrItems = [];
+  var currentOpSuppItems = [];
+  var activeOpTMinus1 = null;
+
   var sessionPin = "";
   var latestSummaryData = null;
+  var execOperationalOnlyMode = false;
   var latestPendingBranches = [];
   var currentSummaryDateFormatted = "";
   var latestIndividualData = null;
   var latestCoordinatorData = null;
   var latestStatusMatrixData = null;
+  var latestComplianceMatrixData = null;
   var currentSortCol = -1;
   var currentSortAsc = true;
   var currentColumnView = 'all';
 
   var currentTrendMetric = { idx: 0, name: 'Saving A/c Opened (Total)' };
   var currentCoordTrendMetric = { idx: 0, name: 'Saving A/c Opened (Total)' };
+
+  function escapeHtml_(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
   function initApp() {
     updateOnlineBadge();
@@ -1110,7 +1291,9 @@
       { id: 'coordFromDate', val: DPR_START_ISO, useMin: true },
       { id: 'coordToDate', val: defaultDateISO, useMin: true },
       { id: 'statusFromDate', val: DPR_START_ISO, useMin: true },
-      { id: 'statusToDate', val: defaultDateISO, useMin: true }
+      { id: 'statusToDate', val: defaultDateISO, useMin: true },
+      { id: 'compFromDate', val: DPR_START_ISO, useMin: true },
+      { id: 'compToDate', val: defaultDateISO, useMin: true }
     ];
 
     dateInputs.forEach(function(item) {
@@ -1131,7 +1314,6 @@
       });
     });
 
-    // Show 1-tap biometric unlock if enrolled on this personal device
     var savedBioEmp = localStorage.getItem('abh_bio_empId');
     var savedBioCred = localStorage.getItem('abh_bio_credId');
     if (savedBioEmp && savedBioCred && window.PublicKeyCredential) {
@@ -1207,16 +1389,18 @@
       });
     }
 
-    var statusCoordSel = document.getElementById('statusCoordFilter');
-    if (statusCoordSel) {
-      statusCoordSel.innerHTML = '<option value="ALL">All Coordinators (' + BRANCHES.length + ' Branches)</option>';
-      sortedCoords.forEach(function(c) {
-        var opt2 = document.createElement('option');
-        opt2.value = c;
-        opt2.textContent = c;
-        statusCoordSel.appendChild(opt2);
-      });
-    }
+    ['statusCoordFilter', 'compCoordFilter'].forEach(function(selId) {
+      var el = document.getElementById(selId);
+      if (el) {
+        el.innerHTML = '<option value="ALL">All Coordinators (' + BRANCHES.length + ' Branches)</option>';
+        sortedCoords.forEach(function(c) {
+          var opt2 = document.createElement('option');
+          opt2.value = c;
+          opt2.textContent = c;
+          el.appendChild(opt2);
+        });
+      }
+    });
   }
 
   // ==========================================
@@ -1230,6 +1414,231 @@
       var el = document.getElementById('w' + i);
       if (el) el.textContent = 'Zero';
     }
+    currentOpEvvrItems = [];
+    currentOpSuppItems = [];
+    activeOpTMinus1 = null;
+    document.getElementById('operationalCheckpointBody').innerHTML =
+      'Select a Branch and Date above to load T+1 operational checkpoints.';
+  }
+
+  // ==========================================
+  // OPERATIONAL CHECKPOINTS DYNAMIC LOADER & RENDERER
+  // ==========================================
+  function loadOperationalCheckpoints() {
+    var branch = document.getElementById('branchName').value;
+    var isoDate = document.getElementById('reportDateInput').value;
+    var container = document.getElementById('operationalCheckpointBody');
+
+    if (!branch || !isoDate) {
+      currentOpEvvrItems = [];
+      currentOpSuppItems = [];
+      activeOpTMinus1 = null;
+      container.innerHTML = 'Select a Branch and Date above to load T+1 operational checkpoints.';
+      return;
+    }
+
+    container.innerHTML = '<div style="color:#0d6efd; font-weight:600; padding:6px 0;">⏳ Loading T+1 operational checkpoints for ' + escapeHtml_(branch) + '...</div>';
+
+    callGasApi('getOperationalCheckpointContext', { reportDate: isoDate, branchName: branch })
+      .then(function(res) {
+        if (!res || res.status !== 'success') {
+          container.innerHTML = '<div style="color:#dc3545; font-weight:600;">⚠️ ' + escapeHtml_(res && res.message ? res.message : 'Unable to load operational checkpoints.') + '</div>';
+          return;
+        }
+
+        activeOpTMinus1 = res.tMinus1;
+        var existing = res.existingPayload || { evvr: [], supp: [] };
+
+        currentOpEvvrItems = mergeCheckpointItems_(res.pendingEvvr || [], res.tMinus1, existing.evvr || []);
+        currentOpSuppItems = mergeCheckpointItems_(res.pendingSupp || [], res.tMinus1, existing.supp || []);
+
+        renderOperationalCheckpointsUI();
+      })
+      .catch(function(err) {
+        container.innerHTML = '<div style="color:#dc3545; font-weight:600;">⚠️ Error loading checkpoints: ' + escapeHtml_(err.message) + '</div>';
+      });
+  }
+
+  function mergeCheckpointItems_(pendingList, tMinus1, existingList) {
+    var map = {};
+
+    (pendingList || []).forEach(function(p) {
+      map[p.dateIso] = {
+        dateIso: p.dateIso,
+        dateDisplay: p.dateDisplay,
+        status: '',
+        reason: p.prevReason || '',
+        isCarryForward: true
+      };
+    });
+
+    if (tMinus1 && tMinus1.iso) {
+      if (!map[tMinus1.iso]) {
+        map[tMinus1.iso] = {
+          dateIso: tMinus1.iso,
+          dateDisplay: tMinus1.display,
+          status: tMinus1.iso < '2026-12-01' ? 'Yes' : '',
+          reason: '',
+          isCarryForward: false
+        };
+      }
+    }
+
+    (existingList || []).forEach(function(ex) {
+      if (!ex || !ex.dateIso) return;
+      map[ex.dateIso] = {
+        dateIso: ex.dateIso,
+        dateDisplay: ex.dateDisplay,
+        status: ex.status || '',
+        reason: ex.reason || '',
+        isCarryForward: (tMinus1 && ex.dateIso < tMinus1.iso)
+      };
+    });
+
+    return Object.keys(map).sort().map(function(k) { return map[k]; });
+  }
+
+  function toRomanNumeral_(num) {
+    var romans = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+    return romans[num - 1] || String(num);
+  }
+
+  function renderOperationalCheckpointsUI() {
+    var container = document.getElementById('operationalCheckpointBody');
+    var html = '';
+
+    // Section A: EVVR Upload
+    html += '<div class="op-group">' +
+      '<div class="op-group-heading">A. EVVR uploaded for:</div>';
+    currentOpEvvrItems.forEach(function(item, idx) {
+      var prefix = currentOpEvvrItems.length > 1 ? ('<b>' + toRomanNumeral_(idx + 1) + '.</b> ') : '';
+      var cfBadge = item.isCarryForward ? '<span class="op-carry-tag">Pending Carry-Forward</span>' : '';
+      var yesCls = item.status === 'Yes' ? 'op-choice-btn yes-active' : 'op-choice-btn';
+      var noCls = item.status === 'No' ? 'op-choice-btn no-active' : 'op-choice-btn';
+      var reasonDisp = item.status === 'No' ? 'block' : 'none';
+
+      html += '<div class="op-date-row">' +
+        '<div class="op-row-flex">' +
+          '<div class="op-date-lbl">' + prefix + '<b>' + escapeHtml_(item.dateDisplay) + '</b> ' + cfBadge + '</div>' +
+          '<div class="op-choice-group">' +
+            '<button type="button" class="' + yesCls + '" onclick="onOpStatusChange(\'evvr\', ' + idx + ', \'Yes\')">Yes</button>' +
+            '<button type="button" class="' + noCls + '" onclick="onOpStatusChange(\'evvr\', ' + idx + ', \'No\')">No</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="op-reason-wrap" id="op_reason_wrap_evvr_' + idx + '" style="display:' + reasonDisp + ';">' +
+          '<input type="text" class="op-reason-input" id="op_reason_evvr_' + idx + '" ' +
+            'value="' + escapeHtml_(item.reason) + '" ' +
+            'placeholder="Enter mandatory reason for non-compliance (EVVR - ' + escapeHtml_(item.dateDisplay) + ') *" ' +
+            'oninput="onOpReasonInput(\'evvr\', ' + idx + ', this.value)">' +
+        '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    // Section B: Supplementary Upload
+    html += '<div class="op-group">' +
+      '<div class="op-group-heading">B. Supplementary uploaded for:</div>';
+    currentOpSuppItems.forEach(function(item, idx) {
+      var prefix = currentOpSuppItems.length > 1 ? ('<b>' + toRomanNumeral_(idx + 1) + '.</b> ') : '';
+      var cfBadge = item.isCarryForward ? '<span class="op-carry-tag">Pending Carry-Forward</span>' : '';
+      var yesCls = item.status === 'Yes' ? 'op-choice-btn yes-active' : 'op-choice-btn';
+      var noCls = item.status === 'No' ? 'op-choice-btn no-active' : 'op-choice-btn';
+      var reasonDisp = item.status === 'No' ? 'block' : 'none';
+
+      html += '<div class="op-date-row">' +
+        '<div class="op-row-flex">' +
+          '<div class="op-date-lbl">' + prefix + '<b>' + escapeHtml_(item.dateDisplay) + '</b> ' + cfBadge + '</div>' +
+          '<div class="op-choice-group">' +
+            '<button type="button" class="' + yesCls + '" onclick="onOpStatusChange(\'supp\', ' + idx + ', \'Yes\')">Yes</button>' +
+            '<button type="button" class="' + noCls + '" onclick="onOpStatusChange(\'supp\', ' + idx + ', \'No\')">No</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="op-reason-wrap" id="op_reason_wrap_supp_' + idx + '" style="display:' + reasonDisp + ';">' +
+          '<input type="text" class="op-reason-input" id="op_reason_supp_' + idx + '" ' +
+            'value="' + escapeHtml_(item.reason) + '" ' +
+            'placeholder="Enter mandatory reason for non-compliance (Supplementary - ' + escapeHtml_(item.dateDisplay) + ') *" ' +
+            'oninput="onOpReasonInput(\'supp\', ' + idx + ', this.value)">' +
+        '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    container.innerHTML = html;
+  }
+
+  function onOpStatusChange(type, idx, statusVal) {
+    var list = (type === 'evvr') ? currentOpEvvrItems : currentOpSuppItems;
+    if (!list[idx]) return;
+    list[idx].status = statusVal;
+    if (statusVal === 'Yes') {
+      list[idx].reason = '';
+    }
+    renderOperationalCheckpointsUI();
+    if (statusVal === 'No') {
+      var inp = document.getElementById('op_reason_' + type + '_' + idx);
+      if (inp) inp.focus();
+    }
+  }
+
+  function onOpReasonInput(type, idx, textVal) {
+    var list = (type === 'evvr') ? currentOpEvvrItems : currentOpSuppItems;
+    if (list[idx]) {
+      list[idx].reason = textVal;
+    }
+  }
+
+  function collectOperationalCheckpointsPayload() {
+    if (!currentOpEvvrItems.length || !currentOpSuppItems.length) {
+      alert('⚠️ Operational Check Points have not loaded yet. Please wait a moment or re-select the Branch/Date.');
+      return null;
+    }
+
+    for (var i = 0; i < currentOpEvvrItems.length; i++) {
+      var ev = currentOpEvvrItems[i];
+      if (ev.status !== 'Yes' && ev.status !== 'No') {
+        alert('❌ Please select Yes or No for EVVR uploaded (' + ev.dateDisplay + ').');
+        return null;
+      }
+      if (ev.status === 'No' && !String(ev.reason || '').trim()) {
+        alert('❌ Please enter the reason for non-compliance of EVVR (' + ev.dateDisplay + ').');
+        var inp1 = document.getElementById('op_reason_evvr_' + i);
+        if (inp1) inp1.focus();
+        return null;
+      }
+    }
+
+    for (var j = 0; j < currentOpSuppItems.length; j++) {
+      var sp = currentOpSuppItems[j];
+      if (sp.status !== 'Yes' && sp.status !== 'No') {
+        alert('❌ Please select Yes or No for Supplementary uploaded (' + sp.dateDisplay + ').');
+        return null;
+      }
+      if (sp.status === 'No' && !String(sp.reason || '').trim()) {
+        alert('❌ Please enter the reason for non-compliance of Supplementary (' + sp.dateDisplay + ').');
+        var inp2 = document.getElementById('op_reason_supp_' + j);
+        if (inp2) inp2.focus();
+        return null;
+      }
+    }
+
+    return {
+      evvr: currentOpEvvrItems.map(function(x) {
+        return {
+          dateIso: x.dateIso,
+          dateDisplay: x.dateDisplay,
+          status: x.status,
+          reason: x.status === 'No' ? String(x.reason || '').trim() : ''
+        };
+      }),
+      supp: currentOpSuppItems.map(function(x) {
+        return {
+          dateIso: x.dateIso,
+          dateDisplay: x.dateDisplay,
+          status: x.status,
+          reason: x.status === 'No' ? String(x.reason || '').trim() : ''
+        };
+      })
+    };
   }
 
   // ==========================================
@@ -1388,7 +1797,6 @@
       return;
     }
 
-    // Restriction: Employee ID, DOB, or EmpID+DOB cannot be set as password
     var p1Upper = p1.toUpperCase();
     if (
       p1Upper === pendingSetupEmpId ||
@@ -1607,7 +2015,6 @@
       document.getElementById('loggedStaffLabel').textContent =
         user.empId + (user.empName ? ' (' + user.empName + ')' : '') + ' | Branch: ' + user.branch;
       onBranchChange();
-      checkForExistingReport();
     }
   }
 
@@ -1644,8 +2051,12 @@
   // ==========================================
   // FORM & COORDINATOR HANDLERS
   // ==========================================
+  function onReportDateOrBranchChange() {
+    checkForExistingReport();
+    loadOperationalCheckpoints();
+  }
+
   function onBranchChange() {
-    // Always reset all DPR inputs to 0 when switching branches
     zeroOutDprInputs();
 
     var branch = document.getElementById('branchName').value;
@@ -1657,6 +2068,9 @@
     } else {
       badge.style.display = 'none';
     }
+
+    checkForExistingReport();
+    loadOperationalCheckpoints();
   }
 
   function onIndBranchChange() {
@@ -1810,6 +2224,11 @@
       return;
     }
 
+    var opCheckpoints = collectOperationalCheckpointsPayload();
+    if (!opCheckpoints) {
+      return;
+    }
+
     var btn = document.getElementById('submitBtn');
     btn.disabled = true;
     btn.textContent = 'Submitting...';
@@ -1819,7 +2238,8 @@
     var payload = {
       token: staffSessionToken,
       reportDate: formattedDate,
-      branchName: document.getElementById('branchName').value
+      branchName: document.getElementById('branchName').value,
+      operationalCheckpoints: opCheckpoints
     };
     for (var i = 1; i <= 10; i++) {
       payload['f' + i] = document.getElementById('f' + i).value || 0;
@@ -1849,6 +2269,14 @@
   }
 
   function showWhatsAppConfirmation(d) {
+    var op = d.operationalCheckpoints || { evvr: [], supp: [] };
+    var evvrLines = op.evvr.map(function(x) {
+      return x.dateDisplay + ': *' + x.status + '*' + (x.status === 'No' && x.reason ? ' (' + x.reason + ')' : '');
+    }).join('; ');
+    var suppLines = op.supp.map(function(x) {
+      return x.dateDisplay + ': *' + x.status + '*' + (x.status === 'No' && x.reason ? ' (' + x.reason + ')' : '');
+    }).join('; ');
+
     var msg = '✅ *DAILY PROGRESS BY ASSISTANT BRANCH HEADS - SIWAN REGION*\n' +
       '📅 *Date:* ' + d.reportDate + '\n' +
       '🏦 *Branch:* ' + d.branchName + '\n' +
@@ -1860,6 +2288,10 @@
       '*5. PPF A/c Opened:* ' + d.f8 + '\n' +
       '*6. Sukanya A/c Opened:* ' + d.f9 + '\n' +
       '*7. Cent eeZ Registered:* ' + d.f10 + '\n' +
+      '────────────────────\n' +
+      '*🛡️ Operational Check Points (T+1):*\n' +
+      '• *A. EVVR Uploaded:* ' + (evvrLines || '-') + '\n' +
+      '• *B. Supplementary Uploaded:* ' + (suppLines || '-') + '\n' +
       '────────────────────\n' +
       '✔️ *Report Submitted Successfully*';
 
@@ -1891,7 +2323,6 @@
     if (loggedStaffUser && loggedStaffUser.role === 'STAFF') {
       document.getElementById('branchName').value = loggedStaffUser.branch;
       onBranchChange();
-      checkForExistingReport();
     } else {
       document.getElementById('branchName').value = '';
       document.getElementById('formCoordinatorBadge').style.display = 'none';
@@ -1907,21 +2338,24 @@
     var indView = document.getElementById('individualView');
     var coordView = document.getElementById('coordinatorView');
     var statusView = document.getElementById('statusView');
+    var compView = document.getElementById('complianceView');
     var sumView = document.getElementById('summaryView');
 
     var tabForm = document.getElementById('tabForm');
     var tabInd = document.getElementById('tabIndividual');
     var tabCoord = document.getElementById('tabCoordinator');
     var tabStatus = document.getElementById('tabStatus');
+    var tabComp = document.getElementById('tabCompliance');
     var tabSum = document.getElementById('tabSummary');
 
-    [tabForm, tabInd, tabCoord, tabStatus, tabSum].forEach(function(t) {
+    [tabForm, tabInd, tabCoord, tabStatus, tabComp, tabSum].forEach(function(t) {
       if (t) t.classList.remove('active');
     });
     formView.style.display = 'none';
     indView.style.display = 'none';
     coordView.style.display = 'none';
     statusView.style.display = 'none';
+    compView.style.display = 'none';
     sumView.style.display = 'none';
 
     if (view === 'form') {
@@ -1950,6 +2384,20 @@
         document.getElementById('statusContent').style.display = 'none';
         document.getElementById('statusPinInput').focus();
       }
+    } else if (view === 'compliance') {
+      compView.style.display = 'block';
+      tabComp.classList.add('active');
+      if (sessionPin) {
+        main.classList.add('wide');
+        document.getElementById('compliancePinLockBox').style.display = 'none';
+        document.getElementById('complianceContent').style.display = 'block';
+        loadComplianceMatrix();
+      } else {
+        main.classList.remove('wide');
+        document.getElementById('compliancePinLockBox').style.display = 'block';
+        document.getElementById('complianceContent').style.display = 'none';
+        document.getElementById('compliancePinInput').focus();
+      }
     } else if (view === 'summary') {
       sumView.style.display = 'block';
       tabSum.classList.add('active');
@@ -1974,6 +2422,8 @@
     document.getElementById('pinLockBox').style.display = 'block';
     document.getElementById('statusContent').style.display = 'none';
     document.getElementById('statusPinLockBox').style.display = 'block';
+    document.getElementById('complianceContent').style.display = 'none';
+    document.getElementById('compliancePinLockBox').style.display = 'block';
   }
 
   // ==========================================
@@ -2242,8 +2692,323 @@
   }
 
   // ==========================================
+  // OPERATIONAL COMPLIANCE MATRIX FUNCTIONS (NEW TAB)
+  // ==========================================
+  function verifyPinForCompliance(e) {
+    e.preventDefault();
+    var enteredPin = document.getElementById('compliancePinInput').value;
+    var btn = document.getElementById('complianceUnlockBtn');
+    btn.disabled = true;
+    btn.textContent = 'Verifying...';
+    document.getElementById('compliancePinError').style.display = 'none';
+
+    var fromDate = document.getElementById('compFromDate').value;
+    var toDate = document.getElementById('compToDate').value;
+    var coordFilter = document.getElementById('compCoordFilter').value;
+
+    callGasApi('getOperationalComplianceMatrix', {
+      fromIsoDate: fromDate,
+      toIsoDate: toDate,
+      coordinatorFilter: coordFilter,
+      enteredPin: enteredPin
+    })
+      .then(function(res) {
+        btn.disabled = false;
+        btn.textContent = 'UNLOCK OPERATIONAL COMPLIANCE';
+        if (res.status === 'unauthorized') {
+          document.getElementById('compliancePinError').style.display = 'block';
+          document.getElementById('compliancePinInput').value = '';
+          document.getElementById('compliancePinInput').focus();
+        } else {
+          sessionPin = enteredPin;
+          document.getElementById('compliancePinInput').value = '';
+          document.getElementById('compliancePinLockBox').style.display = 'none';
+          document.getElementById('complianceContent').style.display = 'block';
+          document.getElementById('mainContainer').classList.add('wide');
+          renderComplianceMatrix(res);
+        }
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = 'UNLOCK OPERATIONAL COMPLIANCE';
+        alert('Error verifying PIN: ' + err.message);
+      });
+  }
+
+  function loadComplianceMatrix() {
+    if (!sessionPin) return;
+    var fromDate = document.getElementById('compFromDate').value;
+    var toDate = document.getElementById('compToDate').value;
+    var coordFilter = document.getElementById('compCoordFilter').value;
+
+    var tzOffset = new Date().getTimezoneOffset() * 60000;
+    var todayISO = new Date(Date.now() - tzOffset).toISOString().split('T')[0];
+
+    if (!fromDate || !toDate) {
+      alert('Please select both From and To dates.');
+      return;
+    }
+    if (fromDate < DPR_START_ISO) {
+      alert('DPR started on ' + DPR_START_DISPLAY + '. From Date cannot be prior to ' + DPR_START_DISPLAY + '.');
+      document.getElementById('compFromDate').value = DPR_START_ISO;
+      return;
+    }
+    if (todayISO >= DPR_START_ISO && toDate > todayISO) {
+      alert('To Date cannot be a future date. Restricted to today (' + formatDateDDMMYYYY(todayISO) + ').');
+      document.getElementById('compToDate').value = todayISO;
+      return;
+    }
+    if (fromDate > toDate) {
+      alert('From Date cannot be later than To Date.');
+      return;
+    }
+
+    document.getElementById('complianceLoading').style.display = 'block';
+    document.getElementById('complianceResults').style.display = 'none';
+
+    callGasApi('getOperationalComplianceMatrix', {
+      fromIsoDate: fromDate,
+      toIsoDate: toDate,
+      coordinatorFilter: coordFilter,
+      enteredPin: sessionPin
+    })
+      .then(function(res) {
+        document.getElementById('complianceLoading').style.display = 'none';
+        if (res.status === 'unauthorized') {
+          lockAllPinViews();
+          return;
+        }
+        renderComplianceMatrix(res);
+      })
+      .catch(function(err) {
+        document.getElementById('complianceLoading').style.display = 'none';
+        alert('Failed to load Operational Compliance Matrix: ' + err.message);
+      });
+  }
+
+  function renderComplianceMatrix(res) {
+    if (res.status !== 'authorized') {
+      if (res.status === 'error') alert('Error: ' + res.message);
+      return;
+    }
+
+    latestComplianceMatrixData = res;
+    document.getElementById('complianceResults').style.display = 'block';
+    document.getElementById('btnExportCompPDF').style.display = 'inline-block';
+    document.getElementById('btnExportCompCSV').style.display = 'inline-block';
+
+    var workingDates = res.workingDates || [];
+    var rows = res.rows || [];
+    var daysCount = workingDates.length;
+
+    var isPortrait = (daysCount <= 5);
+    var pdfModeLabel = isPortrait ? 'A4 Portrait (≤ 5 Days)' : 'A4 Landscape (> 5 Days)';
+    document.getElementById('compPdfModeBadge').textContent = 'PDF Layout: ' + pdfModeLabel;
+    document.getElementById('btnExportCompPDF').textContent = '🖨️ Export PDF (' + (isPortrait ? 'Portrait' : 'Landscape') + ')';
+
+    var coordText = (res.coordinatorFilter && res.coordinatorFilter !== 'ALL')
+      ? ' | Coordinator: ' + res.coordinatorFilter
+      : ' | All Coordinators (' + rows.length + ' Branches)';
+    document.getElementById('compliancePrintSubHeader').textContent =
+      'Operational Compliance Report (EVVR & Supplementary T+1): ' + formatDateDDMMYYYY(res.from) + ' to ' + formatDateDDMMYYYY(res.to) +
+      ' (' + daysCount + ' Working Days)' + coordText;
+
+    if (daysCount === 0) {
+      document.getElementById('complianceKpiBar').innerHTML =
+        '<div class="kpi-card" style="width:100%;"><div class="num" style="color:#6c757d; font-size:15px;">No working days found in selected range.</div></div>';
+      document.getElementById('complianceMatrixTable').innerHTML = '';
+      document.getElementById('complianceReasonsFootnotes').innerHTML = '';
+      return;
+    }
+
+    var s = res.summary || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0, unreported: 0 };
+    document.getElementById('complianceKpiBar').innerHTML =
+      '<div class="kpi-card"><div>Working Days</div><div class="num">' + daysCount + '</div></div>' +
+      '<div class="kpi-card success"><div>EVVR Complied (Yes)</div><div class="num">' + s.evvrYes + '</div></div>' +
+      '<div class="kpi-card pending"><div>EVVR Non-Complied (No)</div><div class="num">' + s.evvrNo + '</div></div>' +
+      '<div class="kpi-card success"><div>Supp. Complied (Yes)</div><div class="num">' + s.suppYes + '</div></div>' +
+      '<div class="kpi-card pending"><div>Supp. Non-Complied (No)</div><div class="num">' + s.suppNo + '</div></div>';
+
+    // Two-row header: Date spanning EVVR & Supp sub-columns
+    var tblHTML = '<thead><tr>' +
+      '<th rowspan="2">#</th>' +
+      '<th rowspan="2">Branch Name</th>';
+    workingDates.forEach(function(wd) {
+      tblHTML += '<th colspan="2" title="' + wd.display + '">' + wd.short + '</th>';
+    });
+    tblHTML += '<th colspan="2">Total Yes</th></tr><tr>';
+    workingDates.forEach(function() {
+      tblHTML += '<th style="font-size:10px; background:#0f5132;">EVVR</th><th style="font-size:10px; background:#0f5132;">Supp</th>';
+    });
+    tblHTML += '<th style="font-size:10px; background:#0f5132;">EVVR</th><th style="font-size:10px; background:#0f5132;">Supp</th></tr></thead><tbody>';
+
+    var nonComplianceNotes = [];
+
+    rows.forEach(function(r, idx) {
+      var hasNo = (r.evvrNo > 0 || r.suppNo > 0) ? '1' : '0';
+      tblHTML += '<tr data-branch="' + r.branch.toUpperCase() + '" data-hasno="' + hasNo + '">' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td>' + r.branch + '</td>';
+
+      r.checks.forEach(function(chk, dIdx) {
+        var wdDisplay = workingDates[dIdx].display;
+        var evvrHtml = '<span style="color:#94a3b8;">-</span>';
+        if (chk.evvr === 'Yes') {
+          evvrHtml = '<span class="badge-yes">Yes</span>';
+        } else if (chk.evvr === 'No') {
+          var tip1 = chk.evvrReason ? ('Reason: ' + escapeHtml_(chk.evvrReason)) : 'Non-complied';
+          evvrHtml = '<span class="badge-no" title="' + tip1 + '">No</span>';
+          nonComplianceNotes.push({
+            branch: r.branch,
+            date: wdDisplay,
+            type: 'EVVR',
+            reason: chk.evvrReason || 'No reason provided'
+          });
+        }
+
+        var suppHtml = '<span style="color:#94a3b8;">-</span>';
+        if (chk.supp === 'Yes') {
+          suppHtml = '<span class="badge-yes">Yes</span>';
+        } else if (chk.supp === 'No') {
+          var tip2 = chk.suppReason ? ('Reason: ' + escapeHtml_(chk.suppReason)) : 'Non-complied';
+          suppHtml = '<span class="badge-no" title="' + tip2 + '">No</span>';
+          nonComplianceNotes.push({
+            branch: r.branch,
+            date: wdDisplay,
+            type: 'Supplementary',
+            reason: chk.suppReason || 'No reason provided'
+          });
+        }
+
+        tblHTML += '<td>' + evvrHtml + '</td><td>' + suppHtml + '</td>';
+      });
+
+      tblHTML += '<td style="font-weight:700; color:#146c43;">' + r.evvrYes + '/' + daysCount + '</td>' +
+        '<td style="font-weight:700; color:#146c43;">' + r.suppYes + '/' + daysCount + '</td></tr>';
+    });
+
+    tblHTML += '</tbody>';
+    document.getElementById('complianceMatrixTable').innerHTML = tblHTML;
+
+    var notesBox = document.getElementById('complianceReasonsFootnotes');
+    if (nonComplianceNotes.length > 0) {
+      var nHtml = '<div class="widget-box" style="border-left:4px solid #dc3545;">' +
+        '<div class="widget-title" style="color:#dc3545;">⚠️ Non-Compliance Reasons Log (' + nonComplianceNotes.length + ' Instances)</div>';
+      nonComplianceNotes.forEach(function(n) {
+        nHtml += '<div class="rank-item"><span><b>' + escapeHtml_(n.branch) + '</b> (' + escapeHtml_(n.date) + ' &mdash; ' + escapeHtml_(n.type) + ')</span><span style="color:#991b1b; font-weight:600;">' + escapeHtml_(n.reason) + '</span></div>';
+      });
+      nHtml += '</div>';
+      notesBox.innerHTML = nHtml;
+    } else {
+      notesBox.innerHTML = '';
+    }
+
+    filterComplianceMatrixTable();
+  }
+
+  function filterComplianceMatrixTable() {
+    var queryEl = document.getElementById('compBranchSearch');
+    var modeEl = document.getElementById('compOnlyNoFilter');
+    if (!queryEl || !modeEl) return;
+
+    var query = queryEl.value.trim().toUpperCase();
+    var mode = modeEl.value;
+    var rows = document.querySelectorAll('#complianceMatrixTable tbody tr');
+
+    rows.forEach(function(r) {
+      var bName = r.getAttribute('data-branch') || '';
+      var hasNo = r.getAttribute('data-hasno') === '1';
+      var matchSearch = (!query || bName.indexOf(query) > -1);
+      var matchMode = (mode === 'ALL' || (mode === 'HAS_NO' && hasNo));
+      r.style.display = (matchSearch && matchMode) ? '' : 'none';
+    });
+  }
+
+  function exportComplianceMatrixPDF() {
+    if (!latestComplianceMatrixData || !latestComplianceMatrixData.workingDates || latestComplianceMatrixData.workingDates.length === 0) {
+      alert('Please generate the Operational Compliance Matrix before exporting to PDF.');
+      return;
+    }
+
+    var daysCount = latestComplianceMatrixData.workingDates.length;
+    var orientation = (daysCount <= 5) ? 'portrait' : 'landscape';
+
+    var styleEl = document.getElementById('dynamicPrintStyle');
+    if (styleEl) {
+      styleEl.textContent = '@media print { @page { size: A4 ' + orientation + '; margin: 6mm 7mm; } }';
+    }
+
+    document.body.classList.add('printing-compliance-matrix');
+
+    function cleanupAfterPrint() {
+      document.body.classList.remove('printing-compliance-matrix');
+      if (styleEl) styleEl.textContent = '';
+    }
+
+    window.onafterprint = cleanupAfterPrint;
+    setTimeout(function() {
+      window.print();
+    }, 100);
+  }
+
+  function exportComplianceMatrixCSV() {
+    if (!latestComplianceMatrixData || !latestComplianceMatrixData.workingDates || latestComplianceMatrixData.workingDates.length === 0) {
+      alert('No compliance matrix data available to export.');
+      return;
+    }
+
+    var workingDates = latestComplianceMatrixData.workingDates;
+    var rows = latestComplianceMatrixData.rows;
+
+    var headers = ['S.No.', 'Branch Name', 'RO Coordinator'];
+    workingDates.forEach(function(wd) {
+      headers.push(wd.display + ' EVVR');
+      headers.push(wd.display + ' Supplementary');
+    });
+    headers.push('EVVR Yes Count', 'Supplementary Yes Count');
+
+    var csvRows = [];
+    csvRows.push(headers.map(function(h) { return '"' + h + '"'; }).join(','));
+
+    rows.forEach(function(r, idx) {
+      var row = ['"' + (idx + 1) + '"', '"' + r.branch + '"', '"' + r.coordinator + '"'];
+      r.checks.forEach(function(chk) {
+        var evTxt = chk.evvr === 'No' && chk.evvrReason ? ('No (' + chk.evvrReason + ')') : (chk.evvr === 'PENDING' ? '-' : chk.evvr);
+        var spTxt = chk.supp === 'No' && chk.suppReason ? ('No (' + chk.suppReason + ')') : (chk.supp === 'PENDING' ? '-' : chk.supp);
+        row.push('"' + evTxt + '"', '"' + spTxt + '"');
+      });
+      row.push('"' + r.evvrYes + '"', '"' + r.suppYes + '"');
+      csvRows.push(row.join(','));
+    });
+
+    downloadCSV(
+      csvRows.join('\r\n'),
+      'ABH_Operational_Compliance_' + latestComplianceMatrixData.from + '_to_' + latestComplianceMatrixData.to + '.csv'
+    );
+  }
+
+  // ==========================================
   // EXECUTIVE SUMMARY FUNCTIONS
   // ==========================================
+  function toggleExecOperationalOnly() {
+    execOperationalOnlyMode = !execOperationalOnlyMode;
+    var btn = document.getElementById('btnToggleExecOpOnly');
+    var fullSec = document.getElementById('execFullBusinessSection');
+    var opSec = document.getElementById('execOperationalOnlySection');
+
+    if (execOperationalOnlyMode) {
+      btn.textContent = '📊 Show Full Business & Operational Summary';
+      btn.style.background = '#146c43';
+      fullSec.style.display = 'none';
+      opSec.style.display = 'block';
+    } else {
+      btn.textContent = '🛡️ Operational Checkpoints Only';
+      btn.style.background = '#0d6efd';
+      fullSec.style.display = 'block';
+      opSec.style.display = 'none';
+    }
+  }
+
   function verifyPinAndLoad(e) {
     e.preventDefault();
     var enteredPin = document.getElementById('pinInput').value;
@@ -2346,6 +3111,17 @@
     return out;
   }
 
+  function formatOpBadgeHtml_(status, reason) {
+    if (status === 'Yes') {
+      return '<span class="badge-yes">Yes</span>';
+    }
+    if (status === 'No') {
+      var rTxt = reason ? ('<div style="font-size:10.5px; color:#991b1b; margin-top:2px;">' + escapeHtml_(reason) + '</div>') : '';
+      return '<span class="badge-no">No</span>' + rTxt;
+    }
+    return '<span style="color:#6c757d;">-</span>';
+  }
+
   function renderSummary(data) {
     if (data.status === 'unauthorized') {
       lockAllPinViews();
@@ -2363,6 +3139,8 @@
 
     var t = data.totals;
     var sub = data.submittedCount;
+    var opSum = data.operationalSummary || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0 };
+    var t1Lbl = data.tMinus1Display ? (' (' + data.tMinus1Display + ')') : '';
 
     var execHTML = '<tr><th>Category</th><th>Main Metric</th><th>Sub-Metric 1</th><th>Sub-Metric 2</th></tr>' +
       '<tr><td><b>1. Saving A/c</b></td><td>Total Opened: <b>' + t[0] + '</b></td><td>Cent Queen: <b>' + t[1] + '</b></td><td>Through Tab: <b>' + t[2] + '</b></td></tr>' +
@@ -2371,7 +3149,11 @@
       '<tr><td><b>4. PMSBY Registered</b></td><td>Total Registered: <b>' + t[6] + '</b></td><td>-</td><td>-</td></tr>' +
       '<tr><td><b>5. PPF A/c Opened</b></td><td>Total Opened: <b>' + t[7] + '</b></td><td>-</td><td>-</td></tr>' +
       '<tr><td><b>6. Sukanya A/c Opened</b></td><td>Total Opened: <b>' + t[8] + '</b></td><td>-</td><td>-</td></tr>' +
-      '<tr><td><b>7. Cent eeZ Registered</b></td><td>Total Registered: <b>' + t[9] + '</b></td><td>-</td><td>-</td></tr>';
+      '<tr><td><b>7. Cent eeZ Registered</b></td><td>Total Registered: <b>' + t[9] + '</b></td><td>-</td><td>-</td></tr>' +
+      '<tr style="background:#eef7f2;"><td><b>8. Operational Checkpoints (T+1)' + t1Lbl + '</b></td>' +
+        '<td>EVVR: <b style="color:#198754;">' + opSum.evvrYes + ' Yes</b> / <b style="color:#dc3545;">' + opSum.evvrNo + ' No</b></td>' +
+        '<td>Supplementary: <b style="color:#198754;">' + opSum.suppYes + ' Yes</b> / <b style="color:#dc3545;">' + opSum.suppNo + ' No</b></td>' +
+        '<td>Reported: <b>' + sub + ' Branches</b></td></tr>';
     document.getElementById('execSummaryTable').innerHTML = execHTML;
 
     var top = data.topPerformers || { sb: [], pmjjby: [], pmsby: [], centeez: [] };
@@ -2399,6 +3181,76 @@
       '</div>';
 
     renderBranchTableRows();
+    renderExecOperationalOnlyView();
+  }
+
+  function renderExecOperationalOnlyView() {
+    if (!latestSummaryData) return;
+    var data = latestSummaryData;
+    var opSum = data.operationalSummary || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0 };
+    var t1Lbl = data.tMinus1Display ? (' for ' + data.tMinus1Display) : '';
+
+    document.getElementById('execOpHeading').textContent =
+      '🛡️ Operational Check Points Only (EVVR & Supplementary T+1' + t1Lbl + ') — Report Date: ' + currentSummaryDateFormatted;
+
+    document.getElementById('execOpKpiBar').innerHTML =
+      '<div class="kpi-card success"><div>EVVR Complied (Yes)</div><div class="num">' + opSum.evvrYes + '</div></div>' +
+      '<div class="kpi-card pending"><div>EVVR Non-Complied (No)</div><div class="num">' + opSum.evvrNo + '</div></div>' +
+      '<div class="kpi-card success"><div>Supplementary Complied (Yes)</div><div class="num">' + opSum.suppYes + '</div></div>' +
+      '<div class="kpi-card pending"><div>Supplementary Non-Complied (No)</div><div class="num">' + opSum.suppNo + '</div></div>';
+
+    var html = '<thead><tr>' +
+      '<th>#</th>' +
+      '<th>Branch Name</th>' +
+      '<th>RO Coordinator</th>' +
+      '<th>DPR Status</th>' +
+      '<th>A. EVVR Upload (T+1)</th>' +
+      '<th>B. Supplementary Upload (T+1)</th>' +
+      '<th>Audit / Carry-Forward Notes</th>' +
+      '</tr></thead><tbody>';
+
+    data.rows.forEach(function(r, idx) {
+      var rowType = !r.submitted ? 'PENDING' : ((r.evvrStatus === 'No' || r.suppStatus === 'No') ? 'NO' : 'YES');
+      var trCls = !r.submitted ? 'class="pending-row"' : '';
+      var statusBadge = !r.submitted
+        ? '⏳ Pending'
+        : (r.timing === 'Late (>07:00 PM)' ? '<span style="color:#fd7e14;font-weight:700;">⏱️ Late</span>' : '<span style="color:#198754;font-weight:700;">✅ On-Time</span>');
+
+      html += '<tr ' + trCls + ' data-branch="' + r.branch.toUpperCase() + '" data-optype="' + rowType + '">' +
+        '<td style="text-align:center;">' + (idx + 1) + '</td>' +
+        '<td>' + r.branch + '</td>' +
+        '<td style="text-align:left;">' + escapeHtml_(r.coordinator || '-') + '</td>' +
+        '<td style="text-align:center;">' + statusBadge + '</td>' +
+        '<td style="text-align:center;">' + formatOpBadgeHtml_(r.evvrStatus, r.evvrReason) + '</td>' +
+        '<td style="text-align:center;">' + formatOpBadgeHtml_(r.suppStatus, r.suppReason) + '</td>' +
+        '<td style="text-align:left; font-size:11px; color:#475569;">' + escapeHtml_(r.auditTrail || '-') + '</td>' +
+      '</tr>';
+    });
+
+    html += '</tbody>';
+    document.getElementById('execOpOnlyTable').innerHTML = html;
+    filterExecOpTable();
+  }
+
+  function filterExecOpTable() {
+    var filterEl = document.getElementById('execOpStatusFilter');
+    var searchEl = document.getElementById('execOpBranchSearch');
+    if (!filterEl || !searchEl) return;
+
+    var mode = filterEl.value;
+    var q = searchEl.value.trim().toUpperCase();
+    var rows = document.querySelectorAll('#execOpOnlyTable tbody tr');
+
+    rows.forEach(function(r) {
+      var bName = r.getAttribute('data-branch') || '';
+      var opType = r.getAttribute('data-optype') || '';
+      var matchSearch = (!q || bName.indexOf(q) > -1);
+      var matchMode = (mode === 'ALL') ||
+        (mode === 'NO_ONLY' && opType === 'NO') ||
+        (mode === 'YES_ONLY' && opType === 'YES') ||
+        (mode === 'PENDING_ONLY' && opType === 'PENDING');
+      r.style.display = (matchSearch && matchMode) ? '' : 'none';
+    });
   }
 
   function renderBranchTableRows() {
@@ -2407,6 +3259,7 @@
     var t = data.totals;
     var sub = data.submittedCount;
     var totalBranches = data.totalBranches || BRANCHES.length;
+    var opSum = data.operationalSummary || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0 };
 
     var mainIndices = [0, 3, 5, 6, 7, 8, 9];
 
@@ -2423,6 +3276,8 @@
       '<th class="col-main-biz" onclick="sortTable(7)">8. PPF A/c</th>' +
       '<th class="col-main-biz" onclick="sortTable(8)">9. Sukanya A/c</th>' +
       '<th class="col-main-biz" onclick="sortTable(9)">10. Cent eeZ</th>' +
+      '<th>EVVR (T+1)</th>' +
+      '<th>Supp (T+1)</th>' +
       '</tr></thead><tbody>' +
       '<tr class="total-row"><td>SIWAN REGION TOTAL</td><td>' + sub + '/' + totalBranches + '</td>';
 
@@ -2431,7 +3286,8 @@
       var cClass = isMain ? 'col-main-biz' : 'col-sub-biz';
       branchHTML += '<td class="' + cClass + '">' + v + '</td>';
     });
-    branchHTML += '</tr>';
+    branchHTML += '<td style="text-align:center;">' + opSum.evvrYes + 'Y / ' + opSum.evvrNo + 'N</td>';
+    branchHTML += '<td style="text-align:center;">' + opSum.suppYes + 'Y / ' + opSum.suppNo + 'N</td></tr>';
 
     data.rows.forEach(function(r) {
       var cls = r.submitted ? '' : 'class="pending-row"';
@@ -2451,6 +3307,8 @@
         var cClass = isMain ? 'col-main-biz' : 'col-sub-biz';
         branchHTML += '<td class="' + cClass + '">' + m + '</td>';
       });
+      branchHTML += '<td style="text-align:center;">' + formatOpBadgeHtml_(r.evvrStatus, r.evvrReason) + '</td>';
+      branchHTML += '<td style="text-align:center;">' + formatOpBadgeHtml_(r.suppStatus, r.suppReason) + '</td>';
       branchHTML += '</tr>';
     });
 
@@ -2522,6 +3380,7 @@
     var t = latestSummaryData.totals;
     var sub = latestSummaryData.submittedCount;
     var totalBranches = latestSummaryData.totalBranches || BRANCHES.length;
+    var opSum = latestSummaryData.operationalSummary || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0 };
 
     var msg = '📊 *SIWAN REGION - EXECUTIVE SUMMARY (ABH DPR)*\n' +
       '📅 *Date:* ' + currentSummaryDateFormatted + '\n' +
@@ -2534,6 +3393,10 @@
       '*5. PPF A/c Opened:* ' + t[7] + '\n' +
       '*6. Sukanya A/c Opened:* ' + t[8] + '\n' +
       '*7. Cent eeZ Registered:* ' + t[9] + '\n' +
+      '────────────────────\n' +
+      '*🛡️ Operational Check Points (T+1):*\n' +
+      '• *EVVR Complied:* ' + opSum.evvrYes + ' Yes | ' + opSum.evvrNo + ' No\n' +
+      '• *Supplementary Complied:* ' + opSum.suppYes + ' Yes | ' + opSum.suppNo + ' No\n' +
       '────────────────────';
 
     navigator.clipboard.writeText(msg).then(function() {
@@ -2579,7 +3442,9 @@
       "4. CD A/c Total", "5. Cent Vyavsay",
       "6. PMJJBY Registered", "7. PMSBY Registered",
       "8. PPF A/c Opened", "9. Sukanya A/c Opened",
-      "10. Cent eeZ Registered"
+      "10. Cent eeZ Registered",
+      "EVVR Compliance (T+1)", "EVVR Reason",
+      "Supplementary Compliance (T+1)", "Supplementary Reason"
     ];
 
     var csvRows = [];
@@ -2592,6 +3457,7 @@
       '"' + sub + '/' + totalBranches + ' Submitted"', '"-"'
     ];
     latestSummaryData.totals.forEach(function(v) { totalRow.push('"' + v + '"'); });
+    totalRow.push('"-"', '"-"', '"-"', '"-"');
     csvRows.push(totalRow.join(','));
 
     latestSummaryData.rows.forEach(function(r) {
@@ -2599,6 +3465,8 @@
       var timing = r.timing || '-';
       var row = ['"' + r.branch + '"', '"' + status + '"', '"' + timing + '"'];
       r.metrics.forEach(function(m) { row.push('"' + m + '"'); });
+      row.push('"' + (r.evvrStatus || '-') + '"', '"' + (r.evvrReason || '') + '"');
+      row.push('"' + (r.suppStatus || '-') + '"', '"' + (r.suppReason || '') + '"');
       csvRows.push(row.join(','));
     });
 
@@ -2684,12 +3552,15 @@
     var reportedDays = res.submittedDays;
     var totalDays = res.totalWorkingDays;
     var complianceRate = Math.round((reportedDays / totalDays) * 100) || 0;
+    var cStats = res.complianceStats || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0 };
     
     document.getElementById('indKpiBar').innerHTML = 
-      '<div class="kpi-card"><div>Total Working Days</div><div class="num">' + totalDays + '</div></div>' +
+      '<div class="kpi-card"><div>Working Days</div><div class="num">' + totalDays + '</div></div>' +
       '<div class="kpi-card success"><div>Days Submitted</div><div class="num">' + reportedDays + '</div></div>' +
       '<div class="kpi-card ' + (res.missingDays > 0 ? 'pending' : '') + '"><div>Days Missing</div><div class="num">' + res.missingDays + '</div></div>' +
-      '<div class="kpi-card"><div>Submission Rate</div><div class="num">' + complianceRate + '%</div></div>';
+      '<div class="kpi-card"><div>DPR Compliance</div><div class="num">' + complianceRate + '%</div></div>' +
+      '<div class="kpi-card blue"><div>EVVR Complied</div><div class="num">' + cStats.evvrYes + ' / ' + (cStats.evvrYes + cStats.evvrNo) + '</div></div>' +
+      '<div class="kpi-card blue"><div>Supp. Complied</div><div class="num">' + cStats.suppYes + ' / ' + (cStats.suppYes + cStats.suppNo) + '</div></div>';
 
     var tg = res.targets || { sb: 50, pmjjby: 30, pmsby: 50, centeez: 40 };
     var pct = function(ach, tar) { return Math.min(Math.round((ach / (tar || 1)) * 100), 100); };
@@ -2718,6 +3589,7 @@
       '<th>6. PMJJBY</th><th>7. PMSBY</th>' +
       '<th>8. PPF A/c</th><th>9. Sukanya A/c</th>' +
       '<th>10. Cent eeZ</th>' +
+      '<th>EVVR (T+1)</th><th>Supp (T+1)</th>' +
       '</tr></thead><tbody>';
 
     res.rows.forEach(function(r) {
@@ -2737,6 +3609,8 @@
         }
       });
 
+      tableHTML += '<td style="text-align:center;">' + formatOpBadgeHtml_(r.evvrStatus, r.evvrReason) + '</td>';
+      tableHTML += '<td style="text-align:center;">' + formatOpBadgeHtml_(r.suppStatus, r.suppReason) + '</td>';
       tableHTML += '</tr>';
     });
 
@@ -2809,7 +3683,9 @@
       "4. CD Total", "5. Cent Vyavsay",
       "6. PMJJBY Registered", "7. PMSBY Registered",
       "8. PPF A/c Opened", "9. Sukanya A/c Opened",
-      "10. Cent eeZ Registered"
+      "10. Cent eeZ Registered",
+      "EVVR (T+1)", "EVVR Reason",
+      "Supplementary (T+1)", "Supplementary Reason"
     ];
 
     var csvRows = [];
@@ -2819,6 +3695,8 @@
       var statusText = r.submitted ? "Submitted" : "No Report";
       var row = ['"' + r.date + '"', '"' + statusText + '"'];
       r.metrics.forEach(function(m) { row.push('"' + m + '"'); });
+      row.push('"' + (r.evvrStatus || '-') + '"', '"' + (r.evvrReason || '') + '"');
+      row.push('"' + (r.suppStatus || '-') + '"', '"' + (r.suppReason || '') + '"');
       csvRows.push(row.join(','));
     });
 
@@ -2916,13 +3794,15 @@
     var submitted = res.submittedReports || 0;
     var missing = res.missingReports || 0;
     var complianceRate = expected > 0 ? Math.round((submitted / expected) * 100) : 0;
+    var cStats = res.complianceStats || { evvrYes: 0, evvrNo: 0, suppYes: 0, suppNo: 0 };
 
     document.getElementById('coordKpiBar').innerHTML =
       '<div class="kpi-card"><div>Assigned Branches</div><div class="num">' + assignedList.length + '</div></div>' +
-      '<div class="kpi-card blue"><div>Expected Reports</div><div class="num">' + expected + '</div></div>' +
-      '<div class="kpi-card success"><div>Reports Submitted</div><div class="num">' + submitted + '</div></div>' +
+      '<div class="kpi-card success"><div>Reports Submitted</div><div class="num">' + submitted + '/' + expected + '</div></div>' +
       '<div class="kpi-card ' + (missing > 0 ? 'pending' : '') + '"><div>Reports Missing</div><div class="num">' + missing + '</div></div>' +
-      '<div class="kpi-card"><div>Cluster Compliance</div><div class="num">' + complianceRate + '%</div></div>';
+      '<div class="kpi-card"><div>DPR Compliance</div><div class="num">' + complianceRate + '%</div></div>' +
+      '<div class="kpi-card blue"><div>EVVR Yes / No</div><div class="num">' + cStats.evvrYes + ' / ' + cStats.evvrNo + '</div></div>' +
+      '<div class="kpi-card blue"><div>Supp. Yes / No</div><div class="num">' + cStats.suppYes + ' / ' + cStats.suppNo + '</div></div>';
 
     var t = res.totals;
     var bdHTML = '<thead><tr>' +
@@ -2932,13 +3812,15 @@
       '<th>6. PMJJBY</th><th>7. PMSBY</th>' +
       '<th>8. PPF A/c</th><th>9. Sukanya A/c</th>' +
       '<th>10. Cent eeZ</th>' +
+      '<th>EVVR (Y/N)</th><th>Supp (Y/N)</th>' +
       '</tr></thead><tbody>' +
       '<tr class="total-row"><td>CLUSTER TOTAL (' + assignedList.length + ' Branches)</td><td style="text-align:center;">' + submitted + ' / ' + expected + '</td>';
 
     t.forEach(function(val) {
       bdHTML += '<td>' + val + '</td>';
     });
-    bdHTML += '</tr>';
+    bdHTML += '<td style="text-align:center;">' + cStats.evvrYes + 'Y/' + cStats.evvrNo + 'N</td>';
+    bdHTML += '<td style="text-align:center;">' + cStats.suppYes + 'Y/' + cStats.suppNo + 'N</td></tr>';
 
     (res.branchBreakdown || []).forEach(function(bRow) {
       var daysText = bRow.submittedDays + ' / ' + res.totalWorkingDays;
@@ -2949,6 +3831,8 @@
       bRow.totals.forEach(function(m) {
         bdHTML += '<td>' + m + '</td>';
       });
+      bdHTML += '<td style="text-align:center;">' + (bRow.evvrYes || 0) + 'Y / ' + (bRow.evvrNo || 0) + 'N</td>';
+      bdHTML += '<td style="text-align:center;">' + (bRow.suppYes || 0) + 'Y / ' + (bRow.suppNo || 0) + 'N</td>';
       bdHTML += '</tr>';
     });
     bdHTML += '</tbody>';
@@ -3043,10 +3927,11 @@
       '<th>6. PMJJBY</th><th>7. PMSBY</th>' +
       '<th>8. PPF A/c</th><th>9. Sukanya A/c</th>' +
       '<th>10. Cent eeZ</th>' +
+      '<th>EVVR (T+1)</th><th>Supp (T+1)</th>' +
       '</tr></thead><tbody>';
 
     if (filteredRows.length === 0) {
-      tableHTML += '<tr><td colspan="13" style="text-align:center; padding:14px; color:#6c757d;">No records match the selected filter.</td></tr>';
+      tableHTML += '<tr><td colspan="15" style="text-align:center; padding:14px; color:#6c757d;">No records match the selected filter.</td></tr>';
     } else {
       filteredRows.forEach(function(r) {
         var isMissing = !r.submitted;
@@ -3068,6 +3953,8 @@
           }
         });
 
+        tableHTML += '<td style="text-align:center;">' + formatOpBadgeHtml_(r.evvrStatus, r.evvrReason) + '</td>';
+        tableHTML += '<td style="text-align:center;">' + formatOpBadgeHtml_(r.suppStatus, r.suppReason) + '</td>';
         tableHTML += '</tr>';
       });
     }
@@ -3087,7 +3974,9 @@
       "4. CD Total", "5. Cent Vyavsay",
       "6. PMJJBY Registered", "7. PMSBY Registered",
       "8. PPF A/c Opened", "9. Sukanya A/c Opened",
-      "10. Cent eeZ Registered"
+      "10. Cent eeZ Registered",
+      "EVVR (T+1)", "EVVR Reason",
+      "Supplementary (T+1)", "Supplementary Reason"
     ];
 
     var csvRows = [];
@@ -3097,6 +3986,8 @@
       var statusText = r.submitted ? "Submitted" : "No Report";
       var row = ['"' + r.date + '"', '"' + r.branch + '"', '"' + statusText + '"'];
       r.metrics.forEach(function(m) { row.push('"' + m + '"'); });
+      row.push('"' + (r.evvrStatus || '-') + '"', '"' + (r.evvrReason || '') + '"');
+      row.push('"' + (r.suppStatus || '-') + '"', '"' + (r.suppReason || '') + '"');
       csvRows.push(row.join(','));
     });
 
